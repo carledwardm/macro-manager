@@ -1,11 +1,34 @@
 <main>
-    <h1>Welcome to Macro-Manager</h1>
+    <section class="intro-section">
+        <h1>Welcome to <span>Macro-Manager</span></h1>
+        <p>Track and manage your <span>calories, macros</span> and <span>workouts</span> with ease.</p>
+    </section>
 </main>
 
 <style>
     main {
-        background-color: #383838;
+        background-color: var(--primary-bg);
         width: 100%;
-        height: 100vh;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    h1 {
+        color: var(--primary-text-color);
+        font-family: var(--primary-font);
+        font-size: 3rem;
+        margin-bottom: 10px;
+    }
+
+    span {
+        color: var(--accent-text-color);
+    }
+
+    p {
+        color: var(--primary-text-color);
+        font-family: var(--primary-font);
+        font-size: 1.5rem;
     }
 </style>
