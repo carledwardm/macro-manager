@@ -1,9 +1,10 @@
 <script>
     import Header from '../components/Header.svelte';
     import Card from '../components/Card.svelte';
+    import MacroForm from "../components/MacroForm.svelte";
 </script>
 
-    <Header />
+<Header />
 <main>
     <section class="intro-section">
         <h1>Welcome to <span>Macro-Manager</span></h1>
@@ -11,6 +12,7 @@
     </section>
     <section class='form-section'>
         <h2>Create new entry</h2>
+        <MacroForm />
     </section>
     <section class='card-display'>
         <h2>Logged entries</h2>
@@ -22,11 +24,13 @@
     main {
         background-color: var(--primary-bg);
         width: 100%;
-        min-height: 100vh;
+        min-height: calc(100vh - 70px);
+        margin-top: 70px;
         display: flex;
         justify-content: center;
         align-items: center;
         flex-direction: column;
+        padding: 120px 25px;
     }
 
     h1 {
