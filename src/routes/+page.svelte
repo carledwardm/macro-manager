@@ -2,7 +2,7 @@
     <section class="intro-section">
         <h1>Welcome to <span>Macro-Manager</span></h1>
         <p>Track and manage your <span>calories, macros</span> and <span>workouts</span> with ease.</p>
-    </section>
+    </section>loginstory
 </main>
 
 <style>
