@@ -11,7 +11,7 @@
 <style>
 
     header {
-        background-color: rgb(0, 0, 0);
+        background-color: var(--secondary-bg);
         padding: 5px 25px;
         width: 100%;
         height: 80px;

@@ -1,6 +1,8 @@
 <script>
     import Header from '../components/Header.svelte';
+    import Card from '../components/Card.svelte';
 </script>
+
     <Header />
 <main>
     <section class="intro-section">
@@ -8,10 +10,11 @@
         <p>Track and manage your <span>calories, macros</span> and <span>workouts</span> with ease.</p>
     </section>
     <section class='form-section'>
-        <h2>Forms will go here</h2>
+        <h2>Create new entry</h2>
     </section>
     <section class='card-display'>
-        <h2>Card will display here</h2>
+        <h2>Logged entries</h2>
+        <Card />
     </section>
 </main>
 
@@ -46,6 +49,8 @@
     /* Temporary styling */
     h2 {
         color: white;
+        font-family: var(--primary-font);
+        margin-bottom: 25px;
     }
 
     section {
