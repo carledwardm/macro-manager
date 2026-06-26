@@ -1,6 +1,6 @@
 <script lang="ts">
 	import favicon from '$lib/assets/favicon.png';
-	import './global.scss';
+	import '../global.scss';
 	let { children } = $props();
 </script>
 
