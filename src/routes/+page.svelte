@@ -1,8 +1,12 @@
+<script>
+    import Header from '../components/Header.svelte';
+</script>
+    <Header />
 <main>
     <section class="intro-section">
         <h1>Welcome to <span>Macro-Manager</span></h1>
         <p>Track and manage your <span>calories, macros</span> and <span>workouts</span> with ease.</p>
-    </section>loginstory
+    </section>
 </main>
 
 <style>
@@ -13,6 +17,7 @@
         display: flex;
         justify-content: center;
         align-items: center;
+        flex-direction: column;
     }
 
     h1 {
