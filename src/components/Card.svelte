@@ -1,11 +1,20 @@
+<script>
+    let { entry } = $props();
+</script>
+
 <article class="card">
-    <h3>
+    <h3>{entry.trainingDayType}</h3>
+    <p>{entry.date}</p>
+    <p>{entry.calories}</p>
+    <p>{entry.protein}</p>
+    <p>{entry.carbs}</p>
+    <!-- <h3>
         Weight Training Day
     </h3>
     <p>6/62/2026</p>
     <p>2500 / 2600</p>
     <p>🟢 In Range</p>
-    ⭐⭐⭐
+    ⭐⭐⭐ -->
 </article>
 
 <style>

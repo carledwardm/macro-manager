@@ -1,7 +1,9 @@
-<script>
+<script lang="ts">
     import Header from '../components/Header.svelte';
     import Card from '../components/Card.svelte';
     import MacroForm from "../components/MacroForm.svelte";
+
+    let { data } = $props();
 </script>
 
 <Header />
@@ -16,7 +18,9 @@
     </section>
     <section class='card-display'>
         <h2>Logged entries</h2>
-        <Card />
+        {#each data.entries as entry}
+            <Card {entry}/>
+        {/each}
     </section>
 </main>
 
