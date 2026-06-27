@@ -9,20 +9,20 @@
 </script>
 
 <form method="POST" action="?/submit">
-    <label for="type of training day">Type of Training Day (weights, cardio, etc.):</label>
-    <input type="text" id="type of training day" name="type of training day" />
+    <label for="training-day-type">Type of Training Day (weights, cardio, etc.):</label>
+    <input type="text" id="training-day-type" name="trainingDayType" required={true} />
     <label for="calories">Calories:</label>
-    <input type="number" id="calories" name="calories" />
+    <input type="number" id="calories" name="calories" required={true} />
     <label for="protein">Protein (g):</label>
-    <input type="number" id="protein" name="protein" />
+    <input type="number" id="protein" name="protein" required={true} />
     <label for="carbs">Carbs (g):</label>
-    <input type="number" id="carbs" name="carbs" />
+    <input type="number" id="carbs" name="carbs" required={true} />
     <label for="fat">Fat (g):</label>
-    <input type="number" id="fat" name="fat" />
-    <label for="weight">Current weight (lbs):</label>
+    <input type="number" id="fat" name="fat" required={true} />
+    <label for="weight">Current weight (lbs., optional):</label>
     <input type="number" id="weight" name="weight" />
-    <label for="workout">Workout:</label>
-    <textarea id="workout" name="workout" bind:this={textarea} bind:value={text} oninput={autoResize}></textarea>
+    <label for="workout">Session Notes (workout information, etc.):</label>
+    <textarea id="workout" name="sessionNotes" bind:this={textarea} bind:value={text} oninput={autoResize}></textarea>
     <button type="submit">Add Entry</button>
 </form>
 
