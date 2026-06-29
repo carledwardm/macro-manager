@@ -4,17 +4,19 @@
 
 <article class="card">
     <h3>{entry.trainingDayType}</h3>
-    <p>{new Date(entry.date).toLocaleDateString('en-US')}</p>
-    <p>Calories: {entry.calories}</p>
-    <p>Protein: {entry.protein}g</p>
-    <p>Carbs: {entry.carbs}g</p>
-    <p>Fat: {entry.fat}g</p>
-    <!-- <h3>
-        Weight Training Day
-    </h3>
-    <p>6/62/2026</p>
-    <p>2500 / 2600</p>
-    <p>🟢 In Range</p>
+    <p>{new Date(entry.date).toLocaleDateString('en-US', { timeZone: 'UTC' })}</p>
+    <p>Calories: {entry.calories} / {entry.calorieLimit}</p>
+    <p>Protein: {entry.protein}g / {entry.proteinLimit}g</p>
+    <p>Carbs: {entry.carbs}g / {entry.carbsLimit}g</p>
+    <p>Fat: {entry.fat}g / {entry.fatLimit}g</p>
+    {#if entry.calories >= entry.calorieLimit * .95 && entry.calories <= entry.calorieLimit * 1.05}
+        <p>🟢 Calories in range</p>
+    {:else if entry.calories < entry.calorieLimit * .95}
+        <p>🔵 Calories below range</p>
+    {:else}
+        <p>🔴 Calories over limit</p>
+    {/if}
+    <!-- 
     ⭐⭐⭐ -->
 </article>
 
