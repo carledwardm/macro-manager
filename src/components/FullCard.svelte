@@ -1,8 +1,9 @@
 <script>
-    let {entry, macroTarget, showFullCard } = $props();
+    let {entry, macroTarget, showFullCard, onclose } = $props();
 </script>
 
 <article class={showFullCard ? 'show' : ''}>
+    <button class='x-button' onclick={onclose}>X</button>
     <h3>{entry.trainingDayType}</h3>
     <p>{new Date(entry.date).toLocaleDateString('en-US', { timeZone: 'UTC' })}</p>
     <p>Calories: {entry.calories} / {entry.calorieLimit}</p>
@@ -28,11 +29,11 @@
     <p>Notes: {entry.sessionNotes}</p>
 </article>
 
-<style>
+<style lang="scss">
     article {
         background-color: var(--secondary-bg);
-        border: 1px solid var(--border-color);
-        border-radius: 8px;
+        border: 2px solid var(--border-color);
+        border-radius: 5px;
         box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         display: none;
         justify-content: center;
@@ -62,5 +63,22 @@
 
     .show {
         display: flex;
+    }
+
+    .x-button {
+        background-color: transparent;
+        border: none;
+        font-family: var(--primary-font);
+        color: var(--primary-text-color);
+        font-weight: bold;
+        font-size: 20px;
+        margin-left: auto;
+        text-align: right;
+        cursor: pointer;
+        transition: color 0.2s ease-in-out;
+
+        &:hover {
+            color: var(--accent-text-color);
+        }
     }
 </style>
