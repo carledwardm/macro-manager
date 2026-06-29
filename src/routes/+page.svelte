@@ -16,11 +16,13 @@
         <h2>Create new entry</h2>
         <MacroForm />
     </section>
-    <section class='card-display'>
+    <section>
         <h2>Logged entries</h2>
-        {#each data.entries as entry}
-            <Card {entry}/>
-        {/each}
+        <div class='card-display'>
+            {#each data.entries as entry}
+                <Card {entry}/>
+            {/each}
+        </div>
     </section>
 </main>
 
@@ -72,16 +74,16 @@
         justify-content: center;
         flex-direction: column;
         width: 100%;
-        max-width: 1400px;
+        max-width: 1200px;
         margin: 25px 0;
     }
 
     .card-display {
-        display: flex;
-        flex-wrap: wrap;
-        flex-direction: row;
-        justify-content: start;
-        max-width: 1400px;
-        gap: 10px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 15px;
+        width: 100%;
+        padding: 25px;
+        justify-content: center;
     }
 </style>

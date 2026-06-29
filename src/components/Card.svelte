@@ -48,8 +48,6 @@
         border-radius: 8px;
         box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         padding: 20px;
-        margin: 10px auto;
-        width: 325px;
         display: flex;
         justify-content: center;
         align-items: start;
@@ -66,7 +64,7 @@
     
     p {
         color: var(--primary-text-color);
-        font-family: var(--primary-font);
+        font-family: var(--secondary-font);
         font-size: 1rem;
     }
 </style>
