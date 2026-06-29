@@ -1,5 +1,19 @@
 <script>
     let { entry } = $props();
+
+    let macroTarget = $derived.by(() =>{
+        let count = 0
+         if (entry.protein >= entry.proteinLimit - 10 && entry.protein <= entry.proteinLimit + 10) {
+        count++;
+    }
+    if(entry.carbs >= entry.carbsLimit -10 && entry.carbs <= entry.carbsLimit + 10) {
+        count++;
+    }
+    if(entry.fat >= entry.fatLimit - 10 && entry.fat <= entry.fatLimit + 10) {
+        count++;
+    }
+    return count;
+    });
 </script>
 
 <article class="card">
@@ -9,6 +23,7 @@
     <p>Protein: {entry.protein}g / {entry.proteinLimit}g</p>
     <p>Carbs: {entry.carbs}g / {entry.carbsLimit}g</p>
     <p>Fat: {entry.fat}g / {entry.fatLimit}g</p>
+    <!-- Calories Status 🟢🔵🔴 -->
     {#if entry.calories >= entry.calorieLimit * .95 && entry.calories <= entry.calorieLimit * 1.05}
         <p>🟢 Calories in range</p>
     {:else if entry.calories < entry.calorieLimit * .95}
@@ -16,8 +31,14 @@
     {:else}
         <p>🔴 Calories over limit</p>
     {/if}
-    <!-- 
-    ⭐⭐⭐ -->
+    <!-- Macro Status ⭐⭐⭐ -->
+     {#if macroTarget === 3}
+        <p>⭐⭐⭐ Macros Rating</p>
+    {:else if macroTarget === 2}
+        <p>⭐⭐ Macros Rating</p>
+    {:else}
+        <p>⭐ Macros Rating</p>
+    {/if}
 </article>
 
 <style>
