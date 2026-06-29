@@ -44,6 +44,11 @@
         margin-bottom: 10px;
     }
 
+    h2 {
+        width: 100%;
+        text-align: center;
+    }
+
     span {
         color: var(--accent-text-color);
     }
@@ -69,5 +74,14 @@
         width: 100%;
         max-width: 1400px;
         margin: 25px 0;
+    }
+
+    .card-display {
+        display: flex;
+        flex-wrap: wrap;
+        flex-direction: row;
+        justify-content: start;
+        max-width: 1400px;
+        gap: 10px;
     }
 </style>
