@@ -14,9 +14,13 @@ export const actions = {
             trainingDayType: String(form.get('trainingDayType')),
             date: String(form.get('date')),
             calories: Number(form.get('calories')),
+            calorieLimit: Number(form.get('calorieLimit')),
             protein: Number(form.get('protein')),
+            proteinLimit: Number(form.get('proteinLimit')),
             carbs: Number(form.get('carbs')),
+            carbsLimit: Number(form.get('carbsLimit')),
             fat: Number(form.get('fat')),
+            fatLimit: Number(form.get('fatLimit')),
             weight: pounds ? Number(pounds) : undefined,
             sessionNotes: userNotes ? String(userNotes) : undefined
         };
