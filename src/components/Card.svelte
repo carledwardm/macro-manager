@@ -43,7 +43,10 @@
         {/if}
 
         <FullCard {entry} {macroTarget} {showFullCard} onclose={() => showFullCard = false}/>
-        <button onclick={() => showFullCard = !showFullCard}>Full View</button>
+        <div class='btn-row'>
+            <button class='full-view-btn' onclick={() => showFullCard = !showFullCard}>Full View</button>
+            <button class='delete-btn' onclick={() => showFullCard = !showFullCard}>Delete Entry</button>
+        </div>      
 </article>
 
 <style lang="scss">
@@ -72,6 +75,11 @@
         font-size: 1rem;
     }
 
+    .btn-row {
+        display: flex;
+        gap: 10px;
+    }
+
     button {
         display: block;
         border: none;
@@ -79,11 +87,35 @@
         font-family: var(--primary-font);
         font-weight: bold;
         font-size: 14px;
-        padding: 8px;
+        padding: 5px;
         color: var(--secondary-bg);
+        cursor: pointer;
+    }
+
+    .full-view-btn {
+        color: var(--secondary-bg);
+        border: 2px solid var(--accent-text-color);
         background-color: var(--accent-text-color);
         transition: all 0.2s ease-in-out;
-        cursor: pointer;
+
+        &:hover {
+            color: var(--primary-text-color);
+            background-color: transparent;
+            border-color: var(--secondary-bg);
+        }
+
+        &:active {
+            background-color: var(--primary-text-color);
+            border-color: var(--primary-text-color);
+            color: var(--secondary-bg);
+        }
+    }
+
+    .delete-btn {
+        color: var(--x-mark);
+        background-color: transparent;
+        border: 2px solid var(--x-mark);
+        transition: color 0.2s ease-in-out, background-color 0.2s ease-out;
 
         &:hover {
             color: var(--primary-text-color);
@@ -91,8 +123,9 @@
         }
 
         &:active {
-            background-color: var(--primary-text-color);
-            color: var(--secondary-bg);
+            background-color: var(--x-mark);
+            color: var(--primary-text-color);
+            transition: color 0.2s ease-in-out, background-color 3s ease-in;
         }
     }
 
