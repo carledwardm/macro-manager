@@ -1,7 +1,8 @@
 import type { Actions } from './$types';
 import type { macroData } from '../lib/types';
+import { mockEntries } from '../lib/mockData';
 
-let entries: macroData[] = [];
+let entries: macroData[] = [...mockEntries];
 
 export const actions = {
     submit: async (event) => {
@@ -11,6 +12,7 @@ export const actions = {
 
         const data: macroData = {
             trainingDayType: String(form.get('trainingDayType')),
+            date: String(form.get('date')),
             calories: Number(form.get('calories')),
             protein: Number(form.get('protein')),
             carbs: Number(form.get('carbs')),

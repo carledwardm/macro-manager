@@ -4,10 +4,11 @@
 
 <article class="card">
     <h3>{entry.trainingDayType}</h3>
-    <p>{entry.date}</p>
-    <p>{entry.calories}</p>
-    <p>{entry.protein}</p>
-    <p>{entry.carbs}</p>
+    <p>{new Date(entry.date).toLocaleDateString('en-US')}</p>
+    <p>Calories: {entry.calories}</p>
+    <p>Protein: {entry.protein}g</p>
+    <p>Carbs: {entry.carbs}g</p>
+    <p>Fat: {entry.fat}g</p>
     <!-- <h3>
         Weight Training Day
     </h3>

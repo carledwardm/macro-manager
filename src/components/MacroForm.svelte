@@ -11,6 +11,8 @@
 <form method="POST" action="?/submit">
     <label for="training-day-type">Type of Training Day (weights, cardio, etc.):</label>
     <input type="text" id="training-day-type" name="trainingDayType" required={true} />
+    <label for="date">Date</label>
+    <input type="date" id="date" name="date" required={true} />
     <label for="calories">Calories:</label>
     <input type="number" id="calories" name="calories" required={true} />
     <label for="protein">Protein (g):</label>
