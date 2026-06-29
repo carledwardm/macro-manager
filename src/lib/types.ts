@@ -1,4 +1,5 @@
 export type macroData = {
+    id: string;
     trainingDayType: string;
     date: string;
     calories: number;

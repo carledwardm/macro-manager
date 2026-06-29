@@ -2,6 +2,7 @@ import type { macroData } from './types';
 
 export const mockEntries: macroData[] = [
     {
+        id: "1",
         trainingDayType: 'Push',
         date: '2026-06-29',
         calories: 2520,
@@ -16,6 +17,7 @@ export const mockEntries: macroData[] = [
         sessionNotes: 'Bench PR! Felt really strong today.'
     },
     {
+        id: "2",
         trainingDayType: 'Pull',
         date: '2026-06-28',
         calories: 2275,
@@ -29,6 +31,7 @@ export const mockEntries: macroData[] = [
         sessionNotes: 'Added weighted pull-ups.'
     },
     {
+        id: "3",
         trainingDayType: 'Leg Day',
         date: '2026-06-27',
         calories: 2710,
@@ -43,6 +46,7 @@ export const mockEntries: macroData[] = [
         sessionNotes: 'Squats, RDLs, walking lunges.'
     },
     {
+        id: "4",
         trainingDayType: 'Rest Day',
         date: '2026-06-26',
         calories: 2140,
@@ -55,6 +59,7 @@ export const mockEntries: macroData[] = [
         fatLimit: 75
     },
     {
+        id: "5",
         trainingDayType: 'Upper Body',
         date: '2026-06-25',
         calories: 2598,
@@ -68,6 +73,7 @@ export const mockEntries: macroData[] = [
         sessionNotes: 'Good pump. Added incline flyes.'
     },
     {
+        id: "6",
         trainingDayType: 'Cardio',
         date: '2026-06-24',
         calories: 2650,
@@ -81,6 +87,7 @@ export const mockEntries: macroData[] = [
         sessionNotes: '35 min incline treadmill.'
     },
     {
+        id: "7",
         trainingDayType: 'Full Body',
         date: '2026-06-23',
         calories: 2635,
@@ -95,6 +102,7 @@ export const mockEntries: macroData[] = [
         sessionNotes: 'Kept rest times short today.'
     },
     {
+        id: "8",
         trainingDayType: 'Conditioning',
         date: '2026-06-22',
         calories: 2360,
@@ -108,6 +116,7 @@ export const mockEntries: macroData[] = [
         sessionNotes: 'Bike intervals.'
     },
     {
+        id: "9",
         trainingDayType: 'Chest & Arms',
         date: '2026-06-21',
         calories: 2555,
@@ -121,6 +130,7 @@ export const mockEntries: macroData[] = [
         sessionNotes: 'Volume day. Felt great.'
     },
     {
+        id: "10",
         trainingDayType: 'Rest Day',
         date: '2026-06-20',
         calories: 2185,

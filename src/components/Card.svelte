@@ -1,7 +1,8 @@
-<script>
+<script lang="ts">
     import FullCard from "./FullCard.svelte";
+    import type { macroData } from "$lib/types";
 
-    let { entry } = $props();
+    let { entry, onDelete } = $props();
     let showFullCard = $state(false);
     let macroTarget = $derived.by(() =>{
         let count = 0
@@ -16,6 +17,7 @@
         }
         return count;
     });
+
 </script>
 
 <article class="card">
@@ -45,7 +47,7 @@
         <FullCard {entry} {macroTarget} {showFullCard} onclose={() => showFullCard = false}/>
         <div class='btn-row'>
             <button class='full-view-btn' onclick={() => showFullCard = !showFullCard}>Full View</button>
-            <button class='delete-btn' onclick={() => showFullCard = !showFullCard}>Delete Entry</button>
+            <button class='delete-btn' onclick={() => onDelete(entry.id)}>Delete Entry</button>
         </div>      
 </article>
 

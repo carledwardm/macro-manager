@@ -4,6 +4,13 @@
     import MacroForm from "../components/MacroForm.svelte";
 
     let { data } = $props();
+    let entries = $state(data.entries);
+
+    const deleteEntry = (entryId: string) => {
+        entries = entries.filter(e => e.id !== entryId)
+        console.log(data.entries);
+    }
+
 </script>
 
 <Header />
@@ -19,8 +26,8 @@
     <section>
         <h2>Logged entries</h2>
         <div class='card-display'>
-            {#each data.entries as entry}
-                <Card {entry}/>
+            {#each entries as entry}
+                <Card {entry} onDelete={deleteEntry}/>
             {/each}
         </div>
     </section>

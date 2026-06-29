@@ -11,6 +11,7 @@ export const actions = {
         const userNotes = form.get('sessionNotes');
 
         const data: macroData = {
+            id: String(crypto.randomUUID()),
             trainingDayType: String(form.get('trainingDayType')),
             date: String(form.get('date')),
             calories: Number(form.get('calories')),
