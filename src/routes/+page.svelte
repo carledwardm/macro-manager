@@ -2,6 +2,7 @@
     import Header from '../components/Header.svelte';
     import Card from '../components/Card.svelte';
     import MacroForm from "../components/MacroForm.svelte";
+    import SignIn from '../components/SignIn.svelte';
 
     let { data } = $props();
     let entries = $state(data.entries);

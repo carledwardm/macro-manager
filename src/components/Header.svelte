@@ -1,11 +1,13 @@
 <script>
     import logo from '../lib/assets/logo.png'
+    import SignIn from './SignIn.svelte';
 </script>
 
 <header>
     <div class="header-container">
         <img src={logo} alt="Logo of arm curling apple" />
    </div>
+   <SignIn />
 </header>
 
 <style>
