@@ -2,7 +2,7 @@
     import FullCard from "./FullCard.svelte";
     import EditCard from "./EditCard.svelte";
 
-    let { entry, onDelete, showFullCard, isDeleting, isEditing } = $props();
+    let { entry, onDelete, changeMode, mode } = $props();
 
     let macroTarget = $derived.by(() =>{
         let count = 0
@@ -17,11 +17,11 @@
         }
         return count;
     });
-
+    
 </script>
 
 <article class="card">
-        <button onclick={() => isEditing = true}>Edit</button>
+        <button onclick={() => {changeMode('edit')}}>Edit</button>
         <h3>{entry.trainingDayType}</h3>
         <p>{new Date(entry.date).toLocaleDateString('en-US', { timeZone: 'UTC' })}</p>
         <p>Calories: {entry.calories} / {entry.calorieLimit}</p>
@@ -45,26 +45,26 @@
         {/if}
         
         <div class='btn-row'>
-            <button class='full-view-btn' onclick={() => showFullCard = !showFullCard}>Full View</button>
-            <button class='delete-btn' onclick={() => isDeleting = true}>Delete</button>
+            <button class='full-view-btn' onclick={() => {changeMode('view')}}>Full View</button>
+            <button class='delete-btn' onclick={() => {changeMode('delete')}}>Delete</button>
         </div>
         <!-- Full Card component import with arguments -->
-        <FullCard {entry} {macroTarget} {showFullCard} onclose={() => showFullCard = false}/>
+        <FullCard {entry} {macroTarget} {mode} {changeMode}/>
 
         <!-- Delete verification box -->
-        <div class='confirm-delete {isDeleting ? 'show' : ''}'>
-            <button class='x-button' onclick={() => isDeleting = false}>X</button>
+        <div class='confirm-delete {mode === 'delete' ? 'show' : ''}'>
+            <button class='x-button' onclick={() => changeMode(null)}>X</button>
             <p>Are you sure you want to delete this entry?</p>
             <p>{entry.trainingDayType} - {entry.date}</p>
             <button class='delete-btn' onclick={() => {
-                onDelete(entry.id)
-                isDeleting = false;
+                onDelete(entry.id);
+                changeMode(null);
             }}>Delete Entry</button>
         </div>
 
         <!-- Edit entry -->
-        {#if isEditing}
-            <EditCard {entry} {isEditing} onclose={() => isEditing = false}/>
+        {#if mode === 'edit'}
+            <EditCard {entry} {changeMode} {mode}/>
         {/if}
 
 </article>

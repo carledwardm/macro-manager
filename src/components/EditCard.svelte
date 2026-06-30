@@ -1,5 +1,5 @@
 <script lang='ts'>
-    let { entry, isEditing, onclose } = $props();
+    let { entry, changeMode, mode } = $props();
     // let sessionNotes = $state("")
     // let textarea!: HTMLTextAreaElement;
 
@@ -11,8 +11,8 @@
 </script>
 
     
-<div class='edit-wrapper {isEditing ? "show" : ""}'>
-    <button class='x-button' onclick={onclose}>X</button>
+<div class='edit-wrapper {mode === 'edit' ? "show" : ""}'>
+    <button class='x-button' onclick={() => changeMode(null)}>X</button>
     <h3>Edit Entry</h3>
     <form method="POST" action="?/edit">
     <input type="hidden" name="id" value={entry.id} />

@@ -1,9 +1,9 @@
 <script>
-    let {entry, macroTarget, onclose, showFullCard } = $props();
+    let {entry, macroTarget, changeMode, mode } = $props();
 </script>
 
-<article class={showFullCard ? "show" : ""}>
-    <button class='x-button' onclick={onclose}>X</button>
+<article class={mode === 'view' ? "show" : ""}>
+    <button class='x-button' onclick={() => changeMode(null)}>X</button>
     <h3>{entry.trainingDayType}</h3>
     <p>{new Date(entry.date).toLocaleDateString('en-US', { timeZone: 'UTC' })}</p>
     <p>Calories: {entry.calories} / {entry.calorieLimit}</p>

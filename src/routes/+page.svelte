@@ -5,14 +5,15 @@
 
     let { data } = $props();
     let entries = $state(data.entries);
-    let showFullCard = $state(false);
-    let isDeleting = $state(false);
-    let isEditing = $state(false);
-
     const deleteEntry = (entryId: string) => {
         entries = entries.filter(e => e.id !== entryId)
     }
 
+    let mode = $state<'view' | 'delete' | 'edit' | null>(null);
+
+    function changeMode(newMode: 'view' | 'delete' | 'edit') {
+        mode = newMode;
+    }
 </script>
 
 <Header />
@@ -29,7 +30,7 @@
         <h2>Logged entries</h2>
         <div class='card-display'>
             {#each entries as entry}
-                <Card {entry} onDelete={deleteEntry} {showFullCard} {isDeleting} {isEditing}/>
+                <Card {entry} onDelete={deleteEntry} {changeMode} {mode}/>
             {/each}
         </div>
     </section>
