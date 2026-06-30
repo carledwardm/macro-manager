@@ -1,9 +1,9 @@
 <script lang="ts">
     import FullCard from "./FullCard.svelte";
-    import type { macroData } from "$lib/types";
 
     let { entry, onDelete } = $props();
     let showFullCard = $state(false);
+    let isDeleting = $state(false);
     let macroTarget = $derived.by(() =>{
         let count = 0
          if (entry.protein >= entry.proteinLimit - 10 && entry.protein <= entry.proteinLimit + 10) {
@@ -43,12 +43,25 @@
         {:else}
             <p>⭐ Macros Rating</p>
         {/if}
-
-        <FullCard {entry} {macroTarget} {showFullCard} onclose={() => showFullCard = false}/>
+        
         <div class='btn-row'>
             <button class='full-view-btn' onclick={() => showFullCard = !showFullCard}>Full View</button>
-            <button class='delete-btn' onclick={() => onDelete(entry.id)}>Delete Entry</button>
-        </div>      
+            <button class='delete-btn' onclick={() => isDeleting = true}>Delete</button>
+        </div>
+        <!-- Full Card component import with arguments -->
+        <FullCard {entry} {macroTarget} {showFullCard} onclose={() => showFullCard = false}/>
+
+        <!-- Delete verification box -->
+        <div class='confirm-delete {isDeleting ? 'show' : ''}'>
+            <button class='x-button' onclick={() => isDeleting = false}>X</button>
+            <p>Are you sure you want to delete this entry?</p>
+            <p>{entry.trainingDayType} - {entry.date}</p>
+            <button class='delete-btn' onclick={() => {
+                onDelete(entry.id)
+                isDeleting = false;
+            }}>Delete Entry</button>
+        </div>
+
 </article>
 
 <style lang="scss">
@@ -117,7 +130,7 @@
         color: var(--x-mark);
         background-color: transparent;
         border: 2px solid var(--x-mark);
-        transition: color 0.2s ease-in-out, background-color 0.2s ease-out;
+        transition: all 0.2s ease-in-out;
 
         &:hover {
             color: var(--primary-text-color);
@@ -127,7 +140,6 @@
         &:active {
             background-color: var(--x-mark);
             color: var(--primary-text-color);
-            transition: color 0.2s ease-in-out, background-color 3s ease-in;
         }
     }
 
@@ -147,5 +159,47 @@
 
     .x-mark {
         color: var(--x-mark);
+    }
+
+    .confirm-delete {
+        display: none;
+        width: 350px;
+        height: 250px;
+        justify-content: center;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background-color: var(--secondary-bg);
+        border: 2px solid var(--accent-text-color);
+        border-radius: 5px;
+        padding: 25px;
+    }
+    .show {
+        display: flex;
+    }
+
+    .x-button {
+        background-color: transparent;
+        border: none;
+        font-family: var(--primary-font);
+        color: var(--primary-text-color);
+        font-weight: bold;
+        font-size: 20px;
+        margin-left: auto;
+        text-align: right;
+        cursor: pointer;
+        transition: color 0.2s ease-in-out;
+
+        &:hover {
+            color: var(--accent-text-color);
+        }
+    }
+
+    .confirm-delete > .delete-btn {
+        margin-top: 25px;
     }
 </style>
