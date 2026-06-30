@@ -5,14 +5,17 @@
 
     let { data } = $props();
     let entries = $state(data.entries);
+    let mode = $state<'view' | 'delete' | 'edit' | null>(null);
+    let activeEntryId = $state<String | null>(null)
+
     const deleteEntry = (entryId: string) => {
         entries = entries.filter(e => e.id !== entryId)
+        console.log(entryId)
     }
 
-    let mode = $state<'view' | 'delete' | 'edit' | null>(null);
-
-    function changeMode(newMode: 'view' | 'delete' | 'edit') {
+    function changeMode(newMode: 'view' | 'delete' | 'edit', id? :string) {
         mode = newMode;
+        activeEntryId = id ?? null;
     }
 </script>
 
@@ -29,8 +32,8 @@
     <section>
         <h2>Logged entries</h2>
         <div class='card-display'>
-            {#each entries as entry}
-                <Card {entry} onDelete={deleteEntry} {changeMode} {mode}/>
+            {#each entries as entry (entry.id)}
+                <Card {entry} onDelete={deleteEntry} {changeMode} {mode} {activeEntryId}/>
             {/each}
         </div>
     </section>

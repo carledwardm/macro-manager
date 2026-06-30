@@ -2,8 +2,7 @@
     import FullCard from "./FullCard.svelte";
     import EditCard from "./EditCard.svelte";
 
-    let { entry, onDelete, changeMode, mode } = $props();
-
+    let { entry, onDelete, changeMode, mode, activeEntryId } = $props();
     let macroTarget = $derived.by(() =>{
         let count = 0
          if (entry.protein >= entry.proteinLimit - 10 && entry.protein <= entry.proteinLimit + 10) {
@@ -21,7 +20,7 @@
 </script>
 
 <article class="card">
-        <button onclick={() => {changeMode('edit')}}>Edit</button>
+        <button onclick={() => {changeMode('edit', entry.id)}}>Edit</button>
         <h3>{entry.trainingDayType}</h3>
         <p>{new Date(entry.date).toLocaleDateString('en-US', { timeZone: 'UTC' })}</p>
         <p>Calories: {entry.calories} / {entry.calorieLimit}</p>
@@ -45,25 +44,30 @@
         {/if}
         
         <div class='btn-row'>
-            <button class='full-view-btn' onclick={() => {changeMode('view')}}>Full View</button>
-            <button class='delete-btn' onclick={() => {changeMode('delete')}}>Delete</button>
+            <button class='full-view-btn' onclick={() => {changeMode('view', entry.id)}}>Full View</button>
+            <button class='delete-btn' onclick={() => {changeMode('delete', entry.id)}}>Delete</button>
         </div>
-        <!-- Full Card component import with arguments -->
-        <FullCard {entry} {macroTarget} {mode} {changeMode}/>
 
+        <!-- Full Card component import with arguments -->
+         {#if mode === 'view' && activeEntryId === entry.id}
+        <FullCard {entry} {macroTarget} {mode} {changeMode} {activeEntryId}/>
+        {/if}
+        
         <!-- Delete verification box -->
+        {#if mode === 'delete' && activeEntryId === entry.id}
         <div class='confirm-delete {mode === 'delete' ? 'show' : ''}'>
-            <button class='x-button' onclick={() => changeMode(null)}>X</button>
+            <button class='x-button' onclick={() => changeMode(null, null)}>X</button>
             <p>Are you sure you want to delete this entry?</p>
             <p>{entry.trainingDayType} - {entry.date}</p>
             <button class='delete-btn' onclick={() => {
                 onDelete(entry.id);
-                changeMode(null);
+                changeMode(null, null);
             }}>Delete Entry</button>
         </div>
+        {/if}
 
         <!-- Edit entry -->
-        {#if mode === 'edit'}
+        {#if mode === 'edit' && activeEntryId === entry.id}
             <EditCard {entry} {changeMode} {mode}/>
         {/if}
 
