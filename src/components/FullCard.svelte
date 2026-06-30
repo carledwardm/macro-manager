@@ -10,13 +10,16 @@
     <p>Protein: {entry.protein}g / {entry.proteinLimit}g</p>
     <p>Carbs: {entry.carbs}g / {entry.carbsLimit}g</p>
     <p>Fat: {entry.fat}g / {entry.fatLimit}g</p>
+
+    <!-- Calories Status -->
     {#if entry.calories >= entry.calorieLimit * .95 && entry.calories <= entry.calorieLimit * 1.05}
-        <p>🟢 Calories in range</p>
+        <p><span class='check'>✔</span> Calories in range</p>
     {:else if entry.calories < entry.calorieLimit * .95}
-        <p>🔵 Calories below range</p>
+        <p><span class='caution'>!</span> Calories below range</p>
     {:else}
-        <p>🔴 Calories over limit</p>
+        <p><span class='x-mark'>!</span> Calories over limit</p>
     {/if}
+
     <!-- Macro Status ⭐⭐⭐ -->
      {#if macroTarget === 3}
         <p>⭐⭐⭐ Macros Rating</p>
@@ -81,4 +84,23 @@
             color: var(--accent-text-color);
         }
     }
+
+    .check, .caution, .x-mark {
+        font-family: var(--primary-font);
+        font-size: 20px;
+        margin-right: 5px;
+    }
+
+    .check {
+        color: var(--accent-text-color)
+    }
+
+    .caution {
+        color: var(--caution-mark);
+    }
+
+    .x-mark {
+        color: var(--x-mark);
+    }
+
 </style>
