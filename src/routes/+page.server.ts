@@ -31,6 +31,30 @@ export const actions = {
         };
         entries.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
         return;
+    },
+    edit: async (event) => {
+        const form = await event.request.formData();
+        const pounds = form.get('weight');
+        const userNotes = form.get('sessionNotes');
+        const id = form.get('id');
+        const index = entries.findIndex(entry => entry.id === id);
+
+        const updatedData: macroData = {
+            id: String(id),
+            trainingDayType: String(form.get('trainingDayType')),
+            date: String(form.get('date')),
+            calories: Number(form.get('calories')),
+            calorieLimit: Number(form.get('calorieLimit')),
+            protein: Number(form.get('protein')),
+            proteinLimit: Number(form.get('proteinLimit')),
+            carbs: Number(form.get('carbs')),
+            carbsLimit: Number(form.get('carbsLimit')),
+            fat: Number(form.get('fat')),
+            fatLimit: Number(form.get('fatLimit')),
+            weight: pounds ? Number(pounds) : undefined,
+            sessionNotes: userNotes ? String(userNotes) : undefined
+        };
+        entries[index] = updatedData;
     }
 } satisfies Actions;
 

@@ -1,8 +1,8 @@
 <script>
-    let {entry, macroTarget, showFullCard, onclose } = $props();
+    let {entry, macroTarget, onclose, showFullCard } = $props();
 </script>
 
-<article class={showFullCard ? 'show' : ''}>
+<article class={showFullCard ? "show" : ""}>
     <button class='x-button' onclick={onclose}>X</button>
     <h3>{entry.trainingDayType}</h3>
     <p>{new Date(entry.date).toLocaleDateString('en-US', { timeZone: 'UTC' })}</p>

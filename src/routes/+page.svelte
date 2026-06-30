@@ -81,7 +81,7 @@
         flex-direction: column;
         width: 100%;
         max-width: 1200px;
-        margin: 25px 0;
+        margin: 50px 0;
     }
 
     .card-display {

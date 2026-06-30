@@ -1,9 +1,13 @@
 <script lang="ts">
     import FullCard from "./FullCard.svelte";
+    import EditCard from "./EditCard.svelte";
 
     let { entry, onDelete } = $props();
+    
     let showFullCard = $state(false);
     let isDeleting = $state(false);
+    let isEditing = $state(false);
+
     let macroTarget = $derived.by(() =>{
         let count = 0
          if (entry.protein >= entry.proteinLimit - 10 && entry.protein <= entry.proteinLimit + 10) {
@@ -21,7 +25,7 @@
 </script>
 
 <article class="card">
-    
+        <button onclick={() => isEditing = true}>Edit</button>
         <h3>{entry.trainingDayType}</h3>
         <p>{new Date(entry.date).toLocaleDateString('en-US', { timeZone: 'UTC' })}</p>
         <p>Calories: {entry.calories} / {entry.calorieLimit}</p>
@@ -61,6 +65,11 @@
                 isDeleting = false;
             }}>Delete Entry</button>
         </div>
+
+        <!-- Edit entry -->
+        {#if isEditing}
+            <EditCard {entry} {isEditing} onclose={() => isEditing = false}/>
+        {/if}
 
 </article>
 
