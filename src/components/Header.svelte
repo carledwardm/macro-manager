@@ -1,6 +1,7 @@
 <script>
     import logo from '../lib/assets/logo.png'
     import SignIn from './SignIn.svelte';
+
 </script>
 
 <header>

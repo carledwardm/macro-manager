@@ -1,15 +1,12 @@
 <script>
 	import { signInWithPopup } from "firebase/auth";
-    import { auth, googleProvider } from "../firebase";
-
-
-    let user = null;
+    import { auth, googleProvider, user } from "../firebase";
 
     async function logIn() {
         try {
             const result = await signInWithPopup(auth, googleProvider);
-            user = result.user;
-            console.log(user);
+            user.set(result.user);
+            console.log($user);
         } catch (error) {
             console.error("Login Error", error)
         }
