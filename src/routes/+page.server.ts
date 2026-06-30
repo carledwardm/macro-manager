@@ -2,7 +2,7 @@ import type { Actions } from './$types';
 import type { macroData } from '../lib/types';
 import { mockEntries } from '../lib/mockData';
 
-let entries: macroData[] = [...mockEntries];
+let entries: macroData[] = [...mockEntries].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
 export const actions = {
     submit: async (event) => {
@@ -29,6 +29,7 @@ export const actions = {
         for (let entry of entries) {
             console.log(entry);
         };
+        entries.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
         return;
     }
 } satisfies Actions;

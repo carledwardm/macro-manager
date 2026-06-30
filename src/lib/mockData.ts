@@ -4,7 +4,7 @@ export const mockEntries: macroData[] = [
     {
         id: "1",
         trainingDayType: 'Push',
-        date: '2026-06-29',
+        date: '2026-06-19',
         calories: 2520,
         calorieLimit: 2600,
         protein: 192,
@@ -118,7 +118,7 @@ export const mockEntries: macroData[] = [
     {
         id: "9",
         trainingDayType: 'Chest & Arms',
-        date: '2026-06-21',
+        date: '2026-06-18',
         calories: 2555,
         calorieLimit: 2600,
         protein: 198,

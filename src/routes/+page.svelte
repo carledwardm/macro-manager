@@ -7,8 +7,7 @@
     let entries = $state(data.entries);
 
     const deleteEntry = (entryId: string) => {
-        entries = entries.filter(e => e.id !== entryId)
-        console.log(data.entries);
+        entries = data.entries.filter(e => e.id !== entryId)
     }
 
 </script>
