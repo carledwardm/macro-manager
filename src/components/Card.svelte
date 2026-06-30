@@ -2,11 +2,7 @@
     import FullCard from "./FullCard.svelte";
     import EditCard from "./EditCard.svelte";
 
-    let { entry, onDelete } = $props();
-    
-    let showFullCard = $state(false);
-    let isDeleting = $state(false);
-    let isEditing = $state(false);
+    let { entry, onDelete, showFullCard, isDeleting, isEditing } = $props();
 
     let macroTarget = $derived.by(() =>{
         let count = 0

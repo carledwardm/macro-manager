@@ -5,6 +5,9 @@
 
     let { data } = $props();
     let entries = $state(data.entries);
+    let showFullCard = $state(false);
+    let isDeleting = $state(false);
+    let isEditing = $state(false);
 
     const deleteEntry = (entryId: string) => {
         entries = entries.filter(e => e.id !== entryId)
@@ -26,7 +29,7 @@
         <h2>Logged entries</h2>
         <div class='card-display'>
             {#each entries as entry}
-                <Card {entry} onDelete={deleteEntry}/>
+                <Card {entry} onDelete={deleteEntry} {showFullCard} {isDeleting} {isEditing}/>
             {/each}
         </div>
     </section>
