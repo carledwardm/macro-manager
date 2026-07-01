@@ -46,7 +46,6 @@
 <style>
     main {
         background-color: var(--primary-bg);
-        width: 100%;
         min-height: calc(100vh - 70px);
         margin-top: 70px;
         display: flex;
@@ -97,10 +96,11 @@
 
     .card-display {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
         gap: 15px;
         width: 100%;
         padding: 25px;
         justify-content: center;
+        align-items: center;
     }
 </style>

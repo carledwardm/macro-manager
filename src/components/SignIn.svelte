@@ -34,9 +34,8 @@
     <span>Sign in with Google</span>
   </button>
   {:else if $user}
-  
     <p>Welcome, {$user.displayName?.split(" ")[0] || 'User'}!</p>
-    <button onclick={logOut}>Sign Out</button>
+    <button class="sign-out-btn"onclick={logOut}>Sign Out</button>
   {/if}
 </div>
 
@@ -56,10 +55,10 @@
     border: 1px solid #747775;
     border-radius: 4px;
     padding: 0 12px;
-    height: 40px;
+    height: 30px;
     font-family: 'Roboto', sans-serif;
     font-weight: 500;
-    font-size: 14px;
+    font-size: 12px;
     cursor: pointer;
     transition: all 0.2s ease;
   }
@@ -78,5 +77,28 @@
     color: var(--primary-text-color);
     font-family: var(--primary-font);
     font-size: 14px;
+  }
+
+  .sign-out-btn {
+    background-color: var(--accent-text-color);
+    color: var(--secondary-bg);
+    border: none;
+    border-radius: 4px;
+    padding: 5px 10px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: bold;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background-color: transparent;
+      color: var(--primary-text-color);
+    }
+
+    &:active {
+      background-color: var(--primary-text-color);
+      color: var(--secondary-bg);
+    }
   }
 </style>

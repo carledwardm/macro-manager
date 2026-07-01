@@ -20,7 +20,7 @@
 </script>
 
 <article class="card">
-        <button onclick={() => {changeMode('edit', entry.id)}}>Edit</button>
+        <button class="edit-btn"onclick={() => {changeMode('edit', entry.id)}}>Edit</button>
         <h3>{entry.trainingDayType}</h3>
         <p>{new Date(entry.date).toLocaleDateString('en-US', { timeZone: 'UTC' })}</p>
         <p>Calories: {entry.calories} / {entry.calorieLimit}</p>
@@ -77,7 +77,6 @@
     .card {
         background-color: var(--secondary-bg);
         border-radius: 5px;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         padding: 20px;
         display: flex;
         justify-content: center;
@@ -85,6 +84,9 @@
         flex-direction: column;
         gap: 10px;
         padding: 25px;
+        width: 100%;
+        max-width: 400px;
+        
     }
 
     h3 {
@@ -110,8 +112,8 @@
         border-radius: 5px;
         font-family: var(--primary-font);
         font-weight: bold;
-        font-size: 14px;
-        padding: 5px;
+        font-size: 12px;
+        padding: 5px 10px;
         color: var(--secondary-bg);
         cursor: pointer;
     }
@@ -152,6 +154,25 @@
         }
     }
 
+    .edit-btn {
+        color: var(--secondary-bg);
+        background-color: var(--primary-text-color);
+        border: 2px solid var(--primary-text-color);
+        transition: all 0.2s ease-in-out;
+
+        &:hover {
+            color: var(--primary-text-color);
+            background-color: transparent;
+            border-color: var(--secondary-bg);
+        }
+
+        &:active {
+            background-color: var(--accent-text-color);
+            color: var(--secondary-bg);
+            border-color: var(--accent-text-color);
+        }
+    }
+
     .check, .caution, .x-mark {
         font-family: var(--primary-font);
         font-size: 20px;
@@ -172,7 +193,8 @@
 
     .confirm-delete {
         display: none;
-        width: 350px;
+        width: 95%;
+        max-width: 350px;
         height: 250px;
         justify-content: center;
         align-items: flex-start;

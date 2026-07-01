@@ -80,7 +80,7 @@
         justify-content: center;
         align-items: center;
         flex-direction: column;
-        width: 100%;
+        width: 95%;
         max-width: 600px;
         background-color: var(--secondary-bg);
         padding: 25px;

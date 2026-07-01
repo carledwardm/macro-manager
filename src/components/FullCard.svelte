@@ -44,7 +44,8 @@
         flex-direction: column;
         gap: 10px;
         padding: 25px;
-        width: 600px;
+        width: 95%;
+        max-width: 600px;
         min-height: 450px;
         position: fixed;
         top: 50%;
