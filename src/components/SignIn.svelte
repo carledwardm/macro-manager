@@ -1,6 +1,6 @@
 <script>
 	import { getAuth, signInWithPopup, signOut } from "firebase/auth";
-  import { auth, googleProvider, user, isAuthenticated } from "../firebase";
+  import { auth, entries, googleProvider, user, isAuthenticated } from "../firebase";
 
     async function logIn() {
         try {
@@ -16,6 +16,8 @@
         const auth = getAuth();
         await signOut(auth);
         user.set(null);
+        entries.set([]);
+        isAuthenticated.set(false);
       } catch (error) {
         console.error("Sign Out Error", error);}
     }
