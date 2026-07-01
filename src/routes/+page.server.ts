@@ -23,7 +23,7 @@ export const actions = {
             fat: Number(form.get('fat')),
             fatLimit: Number(form.get('fatLimit')),
             weight: pounds ? Number(pounds) : undefined,
-            sessionNotes: userNotes ? String(userNotes) : undefined
+            sessionNotes: userNotes ? String(userNotes) : undefined,
         };
         entries.push(data);
         entries.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
