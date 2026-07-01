@@ -12,7 +12,6 @@
 
     const deleteEntry = (entryId: string) => {
         entries = entries.filter(e => e.id !== entryId)
-        console.log(entryId)
     }
 
     function changeMode(newMode: 'view' | 'delete' | 'edit', id? :string) {
@@ -20,7 +19,6 @@
         activeEntryId = id ?? null;
     }
 
-    console.log($user);
 </script>
 
 <Header />

@@ -26,9 +26,6 @@ export const actions = {
             sessionNotes: userNotes ? String(userNotes) : undefined
         };
         entries.push(data);
-        for (let entry of entries) {
-            console.log(entry);
-        };
         entries.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
         return;
     },

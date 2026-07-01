@@ -1,12 +1,11 @@
 <script>
 	import { getAuth, signInWithPopup, signOut } from "firebase/auth";
-    import { auth, googleProvider, user } from "../firebase";
+  import { auth, googleProvider, user, isAuthenticated } from "../firebase";
 
     async function logIn() {
         try {
             const result = await signInWithPopup(auth, googleProvider);
             user.set(result.user);
-            console.log($user);
         } catch (error) {
             console.error("Login Error", error)
         }
@@ -23,7 +22,7 @@
 </script>
 
 <div class='sign-in-container'>
-  {#if $user === null}
+  {#if $user === null && $isAuthenticated === false}
   <button class="google-btn" onclick={logIn}>
     <svg class="google-icon" xmlns="http://w3.org" viewBox="0 0 48 48">
       <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
@@ -33,9 +32,11 @@
     </svg>
     <span>Sign in with Google</span>
   </button>
-  {:else if $user}
+  {:else if $user && $isAuthenticated === true}
     <p>Welcome, {$user.displayName?.split(" ")[0] || 'User'}!</p>
     <button class="sign-out-btn"onclick={logOut}>Sign Out</button>
+  {:else}
+    <p>Loading...</p>
   {/if}
 </div>
 
