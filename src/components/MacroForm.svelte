@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { user } from '../firebase';
     let text = $state("");
     let textarea!: HTMLTextAreaElement;
 
@@ -6,9 +7,30 @@
         textarea.style.height = "auto";
         textarea.style.height = textarea.scrollHeight + "px";
     }
+
+    async function handleSubmit(event: Event) {
+        event.preventDefault();
+        // Handle form submission logic here
+        if (!$user) {
+            console.error("User is not authenticated.");
+            return;
+        }
+        const form = event.target as HTMLFormElement;
+        const formData = new FormData(form);
+
+        const res = await fetch('/?/submit', {
+            method: 'POST',
+            body: formData
+        });
+
+        const data = await res.json();
+        form.reset();
+        text = "";
+    }
 </script>
 
-<form method="POST" action="?/submit">
+<form method="POST" onsubmit={(e) => handleSubmit(e)}>
+    <input type="hidden" name="authorId" value={$user?.uid} />
     <label for="training-day-type">Type of Training Day (weights, cardio, etc.):</label>
     <input type="text" id="training-day-type" name="trainingDayType" required={true} />
     <label for="date">Date:</label>
@@ -56,7 +78,7 @@
 
     <label for="weight">Current weight (lbs., optional):</label>
     <input type="number" id="weight" name="weight" />
-    <label for="workout">Session Notes (workout information, etc.):</label>
+    <label for="workout">Session Notes (workout information, etc., optional):</label>
     <textarea id="workout" name="sessionNotes" bind:this={textarea} bind:value={text} oninput={autoResize}></textarea>
     <button type="submit">Add Entry</button>
 </form>

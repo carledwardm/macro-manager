@@ -12,6 +12,7 @@
 
     const deleteEntry = (entryId: string) => {
         entries = entries.filter(e => e.id !== entryId)
+        console.log(entryId)
     }
 
     function changeMode(newMode: 'view' | 'delete' | 'edit', id? :string) {
@@ -19,6 +20,7 @@
         activeEntryId = id ?? null;
     }
 
+    console.log($user);
 </script>
 
 <Header />
@@ -94,7 +96,7 @@
 
     .card-display {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(250px, 350px));
         gap: 15px;
         width: 100%;
         padding: 25px;
