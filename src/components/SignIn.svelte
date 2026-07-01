@@ -1,5 +1,5 @@
 <script>
-	import { signInWithPopup } from "firebase/auth";
+	import { getAuth, signInWithPopup, signOut } from "firebase/auth";
     import { auth, googleProvider, user } from "../firebase";
 
     async function logIn() {
@@ -11,20 +11,44 @@
             console.error("Login Error", error)
         }
     }
+
+    async function logOut() {
+      try {
+        const auth = getAuth();
+        await signOut(auth);
+        user.set(null);
+      } catch (error) {
+        console.error("Sign Out Error", error);}
+    }
 </script>
 
-<button class="google-btn" onclick={logIn}>
-  <svg class="google-icon" xmlns="http://w3.org" viewBox="0 0 48 48">
-    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-    <path fill="#4285F4" d="M46.5 24c0-1.61-.15-3.16-.42-4.69H24v8.87h12.66c-.55 2.94-2.2 5.43-4.7 7.11l7.3 5.66C43.53 36.42 46.5 30.83 46.5 24z"/>
-    <path fill="#FBBC05" d="M10.54 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.98-6.19z"/>
-    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.3-5.66c-2.11 1.42-4.81 2.32-8.59 2.32-6.26 0-11.57-4.22-13.46-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-  </svg>
-  <span>Sign in with Google</span>
-</button>
+<div class='sign-in-container'>
+  {#if $user === null}
+  <button class="google-btn" onclick={logIn}>
+    <svg class="google-icon" xmlns="http://w3.org" viewBox="0 0 48 48">
+      <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+      <path fill="#4285F4" d="M46.5 24c0-1.61-.15-3.16-.42-4.69H24v8.87h12.66c-.55 2.94-2.2 5.43-4.7 7.11l7.3 5.66C43.53 36.42 46.5 30.83 46.5 24z"/>
+      <path fill="#FBBC05" d="M10.54 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.98-6.19z"/>
+      <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.3-5.66c-2.11 1.42-4.81 2.32-8.59 2.32-6.26 0-11.57-4.22-13.46-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+    </svg>
+    <span>Sign in with Google</span>
+  </button>
+  {:else if $user}
+  
+    <p>Welcome, {$user.displayName?.split(" ")[0] || 'User'}!</p>
+    <button onclick={logOut}>Sign Out</button>
+  {/if}
+</div>
 
 <style lang="scss">
-  .google-btn {
+.sign-in-container {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 25px;
+}
+
+.google-btn {
     display: inline-flex;
     align-items: center;
     background-color: #ffffff;
@@ -48,5 +72,11 @@
     width: 18px;
     height: 18px;
     margin-right: 8px;
+  }
+
+  p {
+    color: var(--primary-text-color);
+    font-family: var(--primary-font);
+    font-size: 14px;
   }
 </style>

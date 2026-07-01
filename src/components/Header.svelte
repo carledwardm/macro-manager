@@ -7,17 +7,17 @@
 <header>
     <div class="header-container">
         <img src={logo} alt="Logo of arm curling apple" />
+        <SignIn />
    </div>
-   <SignIn />
 </header>
 
-<style>
+<style lang='scss'>
 
     header {
         background-color: var(--secondary-bg);
         padding: 5px 25px;
         width: 100%;
-        height: 80px;
+        min-height: 80px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -29,8 +29,14 @@
         width: 100%;
         max-width: 1400px;
         display: flex;
-        justify-content: flex-start;
+        justify-content: space-between;
         align-items: center;
+
+        @media (max-width: 600px) {
+            flex-direction: column;
+            padding: 10px 0;
+            gap: 15px;
+        }
     }
 
     img {

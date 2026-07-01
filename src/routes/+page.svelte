@@ -26,11 +26,7 @@
 <Header />
 <main>
     <section class="intro-section">
-    {#if $user}
-        <h1>Welcome to Macro-Manager, {$user.displayName?.split(" ")[0] || 'User'}!</h1>
-    {:else}
         <h1>Welcome to <span>Macro-Manager</span></h1>
-    {/if}
         <p>Track and manage your <span>calories, macros</span> and <span>workouts</span> with ease.</p>
     </section>
     <section class='form-section'>

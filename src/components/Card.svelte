@@ -50,7 +50,7 @@
 
         <!-- Full Card component import with arguments -->
          {#if mode === 'view' && activeEntryId === entry.id}
-        <FullCard {entry} {macroTarget} {mode} {changeMode} {activeEntryId}/>
+            <FullCard {entry} {macroTarget} {mode} {changeMode} {activeEntryId}/>
         {/if}
         
         <!-- Delete verification box -->
