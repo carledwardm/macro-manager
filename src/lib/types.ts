@@ -1,3 +1,4 @@
+// Intended for data submission
 export type macroData = {
     authorId: string;
     trainingDayType: string;
@@ -12,4 +13,9 @@ export type macroData = {
     fatLimit: number;
     weight?: number;
     sessionNotes?: string;
+}
+
+// Extends macroData with a document ID for rendering
+export type entryData = macroData & {
+    docId: string;
 }

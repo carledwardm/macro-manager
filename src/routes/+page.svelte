@@ -2,16 +2,15 @@
     import Header from '../components/Header.svelte';
     import Card from '../components/Card.svelte';
     import MacroForm from "../components/MacroForm.svelte";
-    import { user } from '../firebase'
+    import { entries } from '../firebase'
 
-    let { data } = $props();
-    let entries = $state(data.entries);
+    // let { data } = $props();
+    // let entries = $state(data.entries);
     let mode = $state<'view' | 'delete' | 'edit' | null>(null);
     let activeEntryId = $state<String | null>(null)
 
-
     const deleteEntry = (entryId: string) => {
-        entries = entries.filter(e => e.id !== entryId)
+        $entries = $entries.filter(e => e.authorId !== entryId)
         console.log(entryId)
     }
 
@@ -19,8 +18,6 @@
         mode = newMode;
         activeEntryId = id ?? null;
     }
-
-    console.log($user);
 </script>
 
 <Header />
@@ -36,7 +33,7 @@
     <section>
         <h2>Logged entries</h2>
         <div class='card-display'>
-            {#each entries as entry (entry.id)}
+            {#each $entries as entry (entry.docId)}
                 <Card {entry} onDelete={deleteEntry} {changeMode} {mode} {activeEntryId}/>
             {/each}
         </div>

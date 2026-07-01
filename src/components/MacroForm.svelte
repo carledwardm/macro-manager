@@ -1,5 +1,7 @@
 <script lang="ts">
-    import { user } from '../firebase';
+    import { user, entries } from '../firebase';
+    import { enhance } from '$app/forms';
+
     let text = $state("");
     let textarea!: HTMLTextAreaElement;
 
@@ -8,28 +10,45 @@
         textarea.style.height = textarea.scrollHeight + "px";
     }
 
-    async function handleSubmit(event: Event) {
-        event.preventDefault();
-        // Handle form submission logic here
-        if (!$user) {
-            console.error("User is not authenticated.");
-            return;
+    // async function handleSubmit(event: Event) {
+    //     event.preventDefault();
+    //     // Handle form submission logic here
+    //     if (!$user) {
+    //         console.error("User is not authenticated.");
+    //         return;
+    //     }
+    //     const form = event.target as HTMLFormElement;
+    //     const formData = new FormData(form);
+
+    //     const res = await fetch('/?/submit', {
+    //         method: 'POST',
+    //         body: formData
+    //     });
+    //     const json = await res.json();
+    //     if (json?.type === 'success') {
+    //         const parsed = JSON.parse(json.data);
+    //         entries.update(currentEntries => [...currentEntries, parsed[0].docId]);
+    //         form.reset();
+    //         text = "";
+    //     }
+    // }
+
+    const handleEnhance = () => {
+        return async ({ result, formElement }: { result: any; formElement: HTMLFormElement }) => {
+            if (result.type === 'success') {
+                console.log(result);
+                console.log(result.data.entry);
+                const newEntries = [...$entries, result.data.entry].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+                entries.set(newEntries);
+                console.log($entries);
+                formElement.reset();
+                text = "";
+            }
         }
-        const form = event.target as HTMLFormElement;
-        const formData = new FormData(form);
-
-        const res = await fetch('/?/submit', {
-            method: 'POST',
-            body: formData
-        });
-
-        const data = await res.json();
-        form.reset();
-        text = "";
     }
 </script>
 
-<form method="POST" onsubmit={(e) => handleSubmit(e)}>
+<form method="POST" action="?/submit" use:enhance={() => handleEnhance()}>
     <input type="hidden" name="authorId" value={$user?.uid} />
     <label for="training-day-type">Type of Training Day (weights, cardio, etc.):</label>
     <input type="text" id="training-day-type" name="trainingDayType" required={true} />
@@ -83,7 +102,7 @@
     <button type="submit">Add Entry</button>
 </form>
 
-<style>
+<style lang="scss">
     form {
         display: flex;
         flex-direction: column;
@@ -136,9 +155,22 @@
         border: none;
         border-radius: 2px;
         padding: 5px 10px;
-        font-size: 18px;
+        font-size: 16px;
         font-weight: bold;
         width: 100%;
         margin-top: 25px;
+        cursor: pointer;
+        transition: all 0.2s ease-in-out;
+
+        &:hover {
+            background-color: var(--primary-bg);
+            border-color: var(--primary-text-color);
+            color: var(--primary-text-color);
+        }
+
+        &:active {
+            background-color: var(--primary-text-color);
+            color: var(--secondary-bg);
+        }
     }
 </style>
