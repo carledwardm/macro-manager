@@ -20,7 +20,7 @@
 </script>
 
 <article class="card">
-        <button class="edit-btn"onclick={() => {changeMode('edit', entry.id)}}>Edit</button>
+        <button class="edit-btn"onclick={() => {changeMode('edit', entry.docId)}}>Edit</button>
         <h3>{entry.trainingDayType}</h3>
         <p>{new Date(entry.date).toLocaleDateString('en-US', { timeZone: 'UTC' })}</p>
         <p>Calories: {entry.calories} / {entry.calorieLimit}</p>
@@ -44,17 +44,17 @@
         {/if}
         
         <div class='btn-row'>
-            <button class='full-view-btn' onclick={() => {changeMode('view', entry.id)}}>Full View</button>
-            <button class='delete-btn' onclick={() => {changeMode('delete', entry.id)}}>Delete</button>
+            <button class='full-view-btn' onclick={() => {changeMode('view', entry.docId)}}>Full View</button>
+            <button class='delete-btn' onclick={() => {changeMode('delete', entry.docId)}}>Delete</button>
         </div>
 
         <!-- Full Card component import with arguments -->
-         {#if mode === 'view' && activeEntryId === entry.id}
+         {#if mode === 'view' && activeEntryId === entry.docId}
             <FullCard {entry} {macroTarget} {mode} {changeMode} {activeEntryId}/>
         {/if}
         
         <!-- Delete verification box -->
-        {#if mode === 'delete' && activeEntryId === entry.id}
+        {#if mode === 'delete' && activeEntryId === entry.docId}
         <div class='confirm-delete {mode === 'delete' ? 'show' : ''}'>
             <button class='x-button' onclick={() => changeMode(null, null)}>X</button>
             <p>Are you sure you want to delete this entry?</p>
@@ -67,7 +67,8 @@
         {/if}
 
         <!-- Edit entry -->
-        {#if mode === 'edit' && activeEntryId === entry.id}
+        {#if mode === 'edit' && activeEntryId === entry.docId}
+        {console.log('editing entry with id:', entry.docId)}
             <EditCard {entry} {changeMode} {mode}/>
         {/if}
 
