@@ -1,5 +1,6 @@
 <script lang='ts'>
 	import { enhance } from "$app/forms";
+    import { entries } from "../firebase";
 
     let { entry, changeMode, mode } = $props();
     let textarea!: HTMLTextAreaElement;
@@ -10,16 +11,28 @@
     }
 
     const handleEnhance = () => {
-        return async ({ formElement }: { formElement: HTMLFormElement }) => {
+        return async ({ result, formElement }: { result: any; formElement: HTMLFormElement }) => {
+            if (result.type === 'success') {
+                entries.update((currentEntries) => {
+                    const updatedEntries = currentEntries.map((e) => {
+                        if (e.docId === entry.docId) {
+                            return { ...e, ...result.data.entry };
+                        }
+                        return e;
+                    });
+                    return updatedEntries.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+                });
+                console.log("susccessfully edited entry", result.data.entry);
                 formElement.reset();
                 changeMode(null);
+            }
         }
     }
 
     $effect(() => {
         if (textarea && mode === 'edit') {
         autoResize();
-    }
+        }
     });
 </script>
 
@@ -27,7 +40,7 @@
 <div class='edit-wrapper {mode === 'edit' ? "show" : ""}'>
     <button class='x-button' onclick={() => changeMode(null)}>X</button>
     <h3>Edit Entry</h3>
-    <form method="POST" action="?/edit" use:enhance={() => handleEnhance()}>
+    <form method="POST" action="?/edit" use:enhance={handleEnhance}>
     <input type="hidden" name="docId" value={entry.docId} />
     <input type="hidden" name="authorId" value={entry.authorId} />
     <label for="training-day-type">Type of Training Day (weights, cardio, etc.):</label>

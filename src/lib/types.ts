@@ -11,7 +11,7 @@ export type macroData = {
     carbsLimit: number;
     fat: number;
     fatLimit: number;
-    weight?: number;
+    weight?: number | undefined;
     sessionNotes?: string;
 }
 
