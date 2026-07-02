@@ -2,6 +2,7 @@
     import Header from '../components/Header.svelte';
     import Card from '../components/Card.svelte';
     import MacroForm from "../components/MacroForm.svelte";
+    import LoadMore from "../components/LoadMore.svelte";
     import { entries } from '../firebase'
 
     let mode = $state<'view' | 'delete' | 'edit' | null>(null);
@@ -29,6 +30,9 @@
             {#each $entries as entry (entry.docId)}
                 <Card {entry} {changeMode} {mode} {activeEntryId}/>
             {/each}
+            {#if $entries.length > 1}
+            <LoadMore />
+            {/if}
         </div>
     </section>
 </main>
