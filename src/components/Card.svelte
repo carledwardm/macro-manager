@@ -87,6 +87,7 @@
         padding: 25px;
         width: 100%;
         max-width: 400px;
+        min-height: 375px;
         
     }
 
