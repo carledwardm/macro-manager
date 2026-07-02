@@ -10,29 +10,6 @@
         textarea.style.height = textarea.scrollHeight + "px";
     }
 
-    // async function handleSubmit(event: Event) {
-    //     event.preventDefault();
-    //     // Handle form submission logic here
-    //     if (!$user) {
-    //         console.error("User is not authenticated.");
-    //         return;
-    //     }
-    //     const form = event.target as HTMLFormElement;
-    //     const formData = new FormData(form);
-
-    //     const res = await fetch('/?/submit', {
-    //         method: 'POST',
-    //         body: formData
-    //     });
-    //     const json = await res.json();
-    //     if (json?.type === 'success') {
-    //         const parsed = JSON.parse(json.data);
-    //         entries.update(currentEntries => [...currentEntries, parsed[0].docId]);
-    //         form.reset();
-    //         text = "";
-    //     }
-    // }
-
     const handleEnhance = () => {
         return async ({ result, formElement }: { result: any; formElement: HTMLFormElement }) => {
             if (result.type === 'success') {

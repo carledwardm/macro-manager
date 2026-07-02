@@ -42,6 +42,7 @@
         justify-content: center;
         align-items: start;
         flex-direction: column;
+        flex-wrap: wrap;
         gap: 10px;
         padding: 25px;
         width: 95%;
@@ -63,6 +64,9 @@
         color: var(--primary-text-color);
         font-family: var(--secondary-font);
         font-size: 1rem;
+        width: 100%;
+        text-wrap: wrap;
+        word-wrap: break-word;
     }
 
     .show {

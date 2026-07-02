@@ -1,12 +1,22 @@
 <script lang='ts'>
-    let { entry, changeMode, mode } = $props();
-    // let sessionNotes = $state("")
-    // let textarea!: HTMLTextAreaElement;
+	import { enhance } from "$app/forms";
 
-    // function autoResize() {
-    //     textarea.style.height = "auto";
-    //     textarea.style.height = textarea.scrollHeight + "px";
-    // }
+    let { entry, changeMode, mode } = $props();
+    let sessionNotes = $state("")
+    let textarea!: HTMLTextAreaElement;
+
+    function autoResize() {
+        textarea.style.height = "auto";
+        textarea.style.height = textarea.scrollHeight + "px";
+    }
+
+    const handleEnhance = () => {
+        return async ({ formElement }: { formElement: HTMLFormElement }) => {
+
+                formElement.reset();
+                sessionNotes = "";
+        }
+    }
 
 </script>
 
@@ -14,8 +24,9 @@
 <div class='edit-wrapper {mode === 'edit' ? "show" : ""}'>
     <button class='x-button' onclick={() => changeMode(null)}>X</button>
     <h3>Edit Entry</h3>
-    <form method="POST" action="?/edit">
-    <input type="hidden" name="id" value={entry.id} />
+    <form method="POST" action="?/edit" use:enhance={() => handleEnhance()}>
+    <input type="hidden" name="docId" value={entry.docId} />
+    <input type="hidden" name="authorId" value={entry.authorId} />
     <label for="training-day-type">Type of Training Day (weights, cardio, etc.):</label>
     <input type="text" value={entry.trainingDayType} id="training-day-type" name="trainingDayType" required={true} />
     <label for="date">Date:</label>
@@ -64,7 +75,7 @@
     <label for="weight">Current weight (lbs., optional):</label>
     <input type="number" value={entry.weight} id="weight" name="weight" />
     <label for="workout">Session Notes (workout information, etc.):</label>
-    <textarea id="workout" name="sessionNotes" value={entry.sessionNotes} ></textarea>
+    <textarea id="workout" name="sessionNotes" value={entry.sessionNotes} bind:this={textarea} oninput={autoResize}></textarea>
     <button type="submit">Edit Entry</button>
 </form>
 </div>
