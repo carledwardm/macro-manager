@@ -66,6 +66,9 @@ export const actions = {
             entries.set(entriesArray);
             const res = await setDoc(doc(db, "macroEntries", docId as string), updatedData);
             console.log("Document successfully updated!", res);
+            return {
+                type: 'success',
+            }
         } catch (error) {
             console.error("Error updating document: ", error);
         } return;

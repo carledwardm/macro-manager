@@ -2,7 +2,6 @@
 	import { enhance } from "$app/forms";
 
     let { entry, changeMode, mode } = $props();
-    let sessionNotes = $state("")
     let textarea!: HTMLTextAreaElement;
 
     function autoResize() {
@@ -12,12 +11,16 @@
 
     const handleEnhance = () => {
         return async ({ formElement }: { formElement: HTMLFormElement }) => {
-
                 formElement.reset();
-                sessionNotes = "";
+                changeMode(null);
         }
     }
 
+    $effect(() => {
+        if (textarea && mode === 'edit') {
+        autoResize();
+    }
+    });
 </script>
 
     
@@ -75,7 +78,7 @@
     <label for="weight">Current weight (lbs., optional):</label>
     <input type="number" value={entry.weight} id="weight" name="weight" />
     <label for="workout">Session Notes (workout information, etc.):</label>
-    <textarea id="workout" name="sessionNotes" value={entry.sessionNotes} bind:this={textarea} oninput={autoResize} maxlength="500"></textarea>
+    <textarea id="workout" name="sessionNotes" bind:this={textarea} oninput={autoResize} maxlength="500">{entry.sessionNotes}</textarea>
     <button type="submit">Edit Entry</button>
 </form>
 </div>

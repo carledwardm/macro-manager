@@ -2,7 +2,6 @@
     import { user, entries } from '../firebase';
     import { enhance } from '$app/forms';
 
-    let text = $state("");
     let textarea!: HTMLTextAreaElement;
 
     function autoResize() {
@@ -13,13 +12,9 @@
     const handleEnhance = () => {
         return async ({ result, formElement }: { result: any; formElement: HTMLFormElement }) => {
             if (result.type === 'success') {
-                console.log(result);
-                console.log(result.data.entry);
                 const newEntries = [...$entries, result.data.entry].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
                 entries.set(newEntries);
-                console.log($entries);
                 formElement.reset();
-                text = "";
             }
         }
     }
@@ -75,7 +70,7 @@
     <label for="weight">Current weight (lbs., optional):</label>
     <input type="number" id="weight" name="weight" />
     <label for="workout">Session Notes (workout information, etc., optional):</label>
-    <textarea id="workout" name="sessionNotes" bind:this={textarea} bind:value={text} oninput={autoResize} maxlength="500"></textarea>
+    <textarea id="workout" name="sessionNotes" bind:this={textarea} oninput={autoResize} maxlength="500"></textarea>
     <button type="submit">Add Entry</button>
 </form>
 
