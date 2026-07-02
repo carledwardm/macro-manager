@@ -7,10 +7,15 @@
 
     let mode = $state<'view' | 'delete' | 'edit' | null>(null);
     let activeEntryId = $state<String | null>(null)
+    let cardDisplayCount = $state<number>(9);
 
     function changeMode(newMode: 'view' | 'delete' | 'edit', id? :string) {
         mode = newMode;
         activeEntryId = id ?? null;
+    }
+
+    function loadMore() {
+        cardDisplayCount += 3;
     }
 </script>
 
@@ -27,13 +32,13 @@
     <section>
         <h2>Logged entries</h2>
         <div class='card-display'>
-            {#each $entries as entry (entry.docId)}
+            {#each $entries.slice(0, cardDisplayCount) as entry (entry.docId)}
                 <Card {entry} {changeMode} {mode} {activeEntryId}/>
             {/each}
-            {#if $entries.length > 1}
-            <LoadMore />
-            {/if}
         </div>
+        {#if $entries.length > cardDisplayCount}
+            <LoadMore {loadMore}/>
+        {/if}
     </section>
 </main>
 

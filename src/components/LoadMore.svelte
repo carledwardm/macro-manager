@@ -1,6 +1,8 @@
 <script lang="ts">
-    </script>
-<button class="load-more-button">
+    let { loadMore } = $props();
+</script>
+
+<button class="load-more-button" onclick={() => loadMore()}>
     Load More
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
         <!--!Font Awesome Free v7.3.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
@@ -9,53 +11,59 @@
 </button>
 
 <style lang="scss">
-  .load-more-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--btn-foreground);
-    font-family: var(--primary-font);
-    font-size: 12px;
-    font-weight: bold;
-    background-color: var(--accent-text-color);
-    border: 2px solid var(--accent-text-color);
-    border-radius: 5px;
-    gap: 10px;
-    margin-right: auto;
-    padding: 5px;
-    transition: all 0.2s ease-in-out; /* Tip: set to 'all' to smooth out borders/backgrounds together */
+
+    .load-more-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--btn-foreground);
+        font-family: var(--primary-font);
+        font-size: 12px;
+        font-weight: bold;
+        background-color: var(--accent-text-color);
+        border: 2px solid var(--accent-text-color);
+        border-radius: 5px;
+        gap: 10px;
+        padding: 5px;
+        transition: all 0.2s ease-in-out; /* Tip: set to 'all' to smooth out borders/backgrounds together */
     
-    svg path {
-        fill: var(--primary-bg);
-        transition: all 0.2s ease-in-out;
-    }
-
-    &:hover {
-        background-color: transparent;
-        color: var(--primary-text-color);
-        border-color: var(--primary-bg);
-
         svg path {
-            fill: var(--primary-text-color);
+            fill: var(--primary-bg);
+            transition: all 0.2s ease-in-out;
         }
-    }
 
-    &:active {
-        background-color: var(--primary-text-color);
-        color: var(--primary-bg);
-        border-color: var(--primary-text-color);
+        &:hover {
+            background-color: transparent;
+            color: var(--primary-text-color);
+            border-color: var(--primary-bg);
+
+            svg path {
+                fill: var(--primary-text-color);
+            }
+        }
+
+        &:active {
+            background-color: var(--primary-text-color);
+            color: var(--primary-bg);
+            border-color: var(--primary-text-color);
         
-        svg path {
-          fill: var(--primary-bg);
+            svg path {
+            fill: var(--primary-bg);
+            }
         }
     }
-}
 
-  svg {
-    width: 12px;
-  }
+    svg {
+        width: 12px;
+    }
 
-  .small { padding: 8px 12px; font-size: 12px; }
-  .med { padding: 12px 15px; font-size: 16px; }
-  .large { padding: 15px 20px; font-size: 20px; }
+    .small { 
+        padding: 8px 12px; font-size: 12px; 
+    }
+    .med { 
+        padding: 12px 15px; font-size: 16px; 
+    }
+    .large { 
+        padding: 15px 20px; font-size: 20px; 
+        }
 </style>
