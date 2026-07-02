@@ -28,7 +28,7 @@
 <form method="POST" action="?/submit" use:enhance={() => handleEnhance()}>
     <input type="hidden" name="authorId" value={$user?.uid} />
     <label for="training-day-type">Type of Training Day (weights, cardio, etc.):</label>
-    <input type="text" id="training-day-type" name="trainingDayType" required={true} />
+    <input type="text" id="training-day-type" name="trainingDayType" required={true} maxlength="50"/>
     <label for="date">Date:</label>
     <input type="date" id="date" name="date" required={true} />
     <div class="input-row">
@@ -75,7 +75,7 @@
     <label for="weight">Current weight (lbs., optional):</label>
     <input type="number" id="weight" name="weight" />
     <label for="workout">Session Notes (workout information, etc., optional):</label>
-    <textarea id="workout" name="sessionNotes" bind:this={textarea} bind:value={text} oninput={autoResize}></textarea>
+    <textarea id="workout" name="sessionNotes" bind:this={textarea} bind:value={text} oninput={autoResize} maxlength="500"></textarea>
     <button type="submit">Add Entry</button>
 </form>
 
