@@ -20,7 +20,7 @@
     }
 </script>
 
-<form method="POST" action="?/submit" use:enhance={() => handleEnhance()}>
+<form method="POST" action="?/submit" use:enhance={handleEnhance}>
     <input type="hidden" name="authorId" value={$user?.uid} />
     <label for="training-day-type">Type of Training Day (weights, cardio, etc.):</label>
     <input type="text" id="training-day-type" name="trainingDayType" required={true} maxlength="50"/>

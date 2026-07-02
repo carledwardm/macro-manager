@@ -1,0 +1,116 @@
+<script lang="ts">
+	import { enhance } from "$app/forms";
+    import { entries } from "../firebase";
+
+    let { entry, changeMode, mode } = $props();
+
+    const handleDelete = () => {
+        return async ({result}: {result: any}) => {
+            if (result.type === 'success') {
+                changeMode(null);
+                const updatedEntries = $entries.filter((e) => e.docId !== result.data.docId);
+                entries.set(updatedEntries);
+
+            }
+        }
+    };
+
+</script>
+
+<div class='confirm-delete {mode === 'delete' ? 'show' : ''}'>
+    <button class='x-button' onclick={() => changeMode(null)}>X</button>
+    <p>Are you sure you want to delete this entry?</p>
+    <p><span>{entry.trainingDayType}</span> - {entry.date}</p>
+    <form method="POST" action="?/delete" use:enhance={handleDelete}>
+        <input type="hidden" name="docId" value={entry.docId} />
+        <button class='delete-btn'type="submit">Delete Entry</button>
+    </form>
+</div>
+
+<style lang="scss">
+    .confirm-delete {
+        display: none;
+        width: 95%;
+        max-width: 350px;
+        min-height: 250px;
+        justify-content: center;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background-color: var(--secondary-bg);
+        border: 2px solid var(--accent-text-color);
+        border-radius: 5px;
+        padding: 25px;
+    }
+
+    .delete-btn {
+        color: var(--x-mark);
+        background-color: transparent;
+        border-radius: 5px;
+        font-family: var(--primary-font);
+        font-weight: bold;
+        font-size: 12px;
+        padding: 5px 10px;
+        border: 2px solid var(--x-mark);
+        margin-top: 25px;
+        cursor: pointer;
+        transition: all 0.2s ease-in-out;
+
+        &:hover {
+            color: var(--primary-text-color);
+            background-color: transparent;
+        }
+
+        &:active {
+            background-color: var(--x-mark);
+            color: var(--primary-text-color);
+        }
+    }
+
+    h3 {
+        color: var(--accent-text-color);
+        font-family: var(--primary-font);
+        font-size: 1.5rem;
+    }
+    
+    p {
+        color: var(--primary-text-color);
+        font-family: var(--secondary-font);
+        font-size: 1rem;
+    }
+
+    span {
+        color: var(--accent-text-color);
+        font-weight: bold;
+        font-family: var(--primary-font);
+    }
+
+    .x-button {
+        background-color: transparent;
+        border: none;
+        font-family: var(--primary-font);
+        color: var(--primary-text-color);
+        font-weight: bold;
+        font-size: 20px;
+        margin-left: auto;
+        text-align: right;
+        cursor: pointer;
+        transition: color 0.2s ease-in-out;
+
+        &:hover {
+            color: var(--accent-text-color);
+        }
+    }
+
+    .confirm-delete > .delete-btn {
+        margin-top: 25px;
+    }
+
+    .show {
+        display: flex;
+    }
+</style>

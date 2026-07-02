@@ -1,8 +1,9 @@
 <script lang="ts">
     import FullCard from "./FullCard.svelte";
     import EditCard from "./EditCard.svelte";
+    import Delete from "./Delete.svelte"
 
-    let { entry, onDelete, changeMode, mode, activeEntryId } = $props();
+    let { entry, changeMode, mode, activeEntryId } = $props();
     let macroTarget = $derived.by(() =>{
         let count = 0
          if (entry.protein >= entry.proteinLimit - 10 && entry.protein <= entry.proteinLimit + 10) {
@@ -55,20 +56,11 @@
         
         <!-- Delete verification box -->
         {#if mode === 'delete' && activeEntryId === entry.docId}
-        <div class='confirm-delete {mode === 'delete' ? 'show' : ''}'>
-            <button class='x-button' onclick={() => changeMode(null, null)}>X</button>
-            <p>Are you sure you want to delete this entry?</p>
-            <p>{entry.trainingDayType} - {entry.date}</p>
-            <button class='delete-btn' onclick={() => {
-                onDelete(entry.id);
-                changeMode(null, null);
-            }}>Delete Entry</button>
-        </div>
+            <Delete {entry} {changeMode} {mode}/>
         {/if}
 
         <!-- Edit entry -->
         {#if mode === 'edit' && activeEntryId === entry.docId}
-        {console.log('editing entry with id:', entry.docId)}
             <EditCard {entry} {changeMode} {mode}/>
         {/if}
 
@@ -193,24 +185,6 @@
         color: var(--x-mark);
     }
 
-    .confirm-delete {
-        display: none;
-        width: 95%;
-        max-width: 350px;
-        height: 250px;
-        justify-content: center;
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 15px;
-        position: fixed;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        background-color: var(--secondary-bg);
-        border: 2px solid var(--accent-text-color);
-        border-radius: 5px;
-        padding: 25px;
-    }
     .show {
         display: flex;
     }

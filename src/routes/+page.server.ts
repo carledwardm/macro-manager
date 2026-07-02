@@ -1,6 +1,6 @@
 import type { Actions } from './$types';
 import type { entryData, macroData } from '../lib/types';
-import { collection, doc, addDoc, setDoc} from 'firebase/firestore';
+import { collection, doc, addDoc, setDoc, deleteDoc} from 'firebase/firestore';
 import { db } from '../firebase';
 
 const parseForm = (form: FormData): macroData => {
@@ -51,8 +51,18 @@ export const actions = {
         } catch (error) {
             console.error("Error updating document: ", error);
         } return;
+    },
+    delete: async (event) => {
+        const form = await event.request.formData();
+        const docId = form.get('docId');
+        try {
+            await deleteDoc(doc(db, "macroEntries", docId as string));
+            return {
+                type: 'success',
+                docId: docId as string
+            }
+        } catch (error) {
+            console.error("Error deleting document: ", error);
+        } return;
     }
-        // delete: async (event) => {
-        //     // PENDING DELETE LOGIC
-        // }
 } satisfies Actions;

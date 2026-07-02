@@ -22,7 +22,6 @@
                     });
                     return updatedEntries.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
                 });
-                console.log("susccessfully edited entry", result.data.entry);
                 formElement.reset();
                 changeMode(null);
             }

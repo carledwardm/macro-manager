@@ -4,15 +4,8 @@
     import MacroForm from "../components/MacroForm.svelte";
     import { entries } from '../firebase'
 
-    // let { data } = $props();
-    // let entries = $state(data.entries);
     let mode = $state<'view' | 'delete' | 'edit' | null>(null);
     let activeEntryId = $state<String | null>(null)
-
-    const deleteEntry = (entryId: string) => {
-        $entries = $entries.filter(e => e.authorId !== entryId)
-        console.log(entryId)
-    }
 
     function changeMode(newMode: 'view' | 'delete' | 'edit', id? :string) {
         mode = newMode;
@@ -34,7 +27,7 @@
         <h2>Logged entries</h2>
         <div class='card-display'>
             {#each $entries as entry (entry.docId)}
-                <Card {entry} onDelete={deleteEntry} {changeMode} {mode} {activeEntryId}/>
+                <Card {entry} {changeMode} {mode} {activeEntryId}/>
             {/each}
         </div>
     </section>
