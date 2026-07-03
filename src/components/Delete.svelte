@@ -43,7 +43,7 @@
         transform: translate(-50%, -50%);
         background-color: var(--secondary-bg);
         border: 2px solid var(--accent-text-color);
-        border-radius: 5px;
+        border-radius: 2px;
         padding: 25px;
     }
 
@@ -54,10 +54,11 @@
         font-family: var(--primary-font);
         font-weight: bold;
         font-size: 12px;
-        padding: 5px 10px;
+        padding: 3px 5px;
         border: 2px solid var(--x-mark);
         margin-top: 25px;
         cursor: pointer;
+        z-index: 100;
         transition: all 0.2s ease-in-out;
 
         &:hover {

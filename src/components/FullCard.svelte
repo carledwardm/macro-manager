@@ -74,20 +74,20 @@
 
     <!-- Calories Status -->
     {#if entry.calories >= entry.calorieLimit * .95 && entry.calories <= entry.calorieLimit * 1.05}
-        <p><span class='check'>✔</span> Calories in range</p>
+        <p>Calories in range <span class='check'>✔</span></p>
     {:else if entry.calories < entry.calorieLimit * .95}
-        <p><span class='caution'>!</span> Calories below range</p>
+        <p> Calories below range <span class='caution'>!</span></p>
     {:else}
-        <p><span class='x-mark'>!</span> Calories over limit</p>
+        <p> Calories over limit <span class='x-mark'>!</span></p>
     {/if}
 
     <!-- Macro Status ⭐⭐⭐ -->
      {#if macroTarget === 3}
-        <p>⭐⭐⭐ Macros Rating</p>
+        <p>Macros Rating <span class='stars'>⭐⭐⭐</span></p>
     {:else if macroTarget === 2}
-        <p>⭐⭐ Macros Rating</p>
+        <p>Macros Rating <span class='stars'>⭐⭐</span></p>
     {:else}
-        <p>⭐ Macros Rating</p>
+        <p>Macros Rating <span class='stars'>⭐</span></p>
     {/if}
     <p>Weight: {entry.weight > 0 ? entry.weight : "Not Provided"}</p>
     <p>Notes: {entry.sessionNotes}</p>
@@ -97,7 +97,7 @@
     article {
         background-color: var(--secondary-bg);
         border: 2px solid var(--border-color);
-        border-radius: 5px;
+        border-radius: 2px;
         box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         display: none;
         justify-content: center;
@@ -113,6 +113,7 @@
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
+        z-index: 100;
     }
 
     h3 {
@@ -200,7 +201,11 @@
     .check, .caution, .x-mark {
         font-family: var(--primary-font);
         font-size: 20px;
-        margin-right: 5px;
+        margin-left: 5px;
+    }
+
+    .stars {
+        margin-left: 5px;
     }
 
     .check {

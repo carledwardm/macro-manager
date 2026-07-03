@@ -123,6 +123,7 @@
         padding: 25px;
         border-radius: 5px;
         border: 2px solid  var(--accent-text-color);
+        z-index: 100;
     }
 
     h3 {
@@ -203,11 +204,24 @@
         color: var(--primary-bg);
         border: none;
         border-radius: 2px;
-        padding: 5px 10px;
-        font-size: 18px;
+        padding: 3px 10px;
+        font-size: 14px;
         font-weight: bold;
         width: 100%;
         margin-top: 25px;
+        transition: all 0.2s ease-in-out;
+
+        &:hover {
+            color: var(--primary-text-color);
+            background-color: transparent;
+            border-color: var(--secondary-bg);
+        }
+
+        &:active {
+            background-color: var(--primary-text-color);
+            border-color: var(--primary-text-color);
+            color: var(--secondary-bg);
+        }
     }
 
     .x-button {

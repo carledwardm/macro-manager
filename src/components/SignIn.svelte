@@ -86,7 +86,7 @@
     background-color: var(--accent-text-color);
     color: var(--secondary-bg);
     border: none;
-    border-radius: 4px;
+    border-radius: 2px;
     padding: 5px 10px;
     font-family: 'Roboto', sans-serif;
     font-weight: bold;

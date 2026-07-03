@@ -81,7 +81,7 @@
         justify-content: center;
         align-items: center;
         width: 100%;
-        max-width: 600px;
+        max-width: 1000px;
     }
 
     label {
@@ -126,8 +126,8 @@
         color: var(--primary-bg);
         border: none;
         border-radius: 2px;
-        padding: 5px 10px;
-        font-size: 16px;
+        padding: 3px 10px;
+        font-size: 14px;
         font-weight: bold;
         width: 100%;
         margin-top: 25px;
