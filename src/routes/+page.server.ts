@@ -1,6 +1,6 @@
 import type { Actions } from './$types';
 import type { entryData, macroData, mealData } from '../lib/types';
-import { collection, doc, addDoc, setDoc, deleteDoc, updateDoc, increment } from 'firebase/firestore';
+import { collection, doc, addDoc, setDoc, deleteDoc, updateDoc, getDocs, increment, writeBatch } from 'firebase/firestore';
 import { db } from '../firebase';
 
 // Parse add/edit whole entry forms
@@ -94,8 +94,15 @@ export const actions = {
     delete: async (event) => {
         const form = await event.request.formData();
         const docId = form.get('docId');
+        const mealsRef = collection(db, "macroEntries", docId as string, "meals");
+        const mealsSnapshot = await getDocs(mealsRef);
+        const batch = writeBatch(db);
+        mealsSnapshot.forEach((document) => {
+            batch.delete(document.ref);
+        })
         try {
-            await deleteDoc(doc(db, "macroEntries", docId as string));
+            batch.delete(doc(db, "macroEntries", docId as string));
+            await batch.commit();
             return {
                 type: 'success',
                 docId: docId as string

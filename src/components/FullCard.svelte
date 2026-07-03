@@ -15,10 +15,9 @@
     <p>Fat: {entry.fat}g / {entry.fatLimit}g</p>
 
     <!-- Meals Display -->
-    {#if $meals.length > 0}
-        <h4>Logged Meals</h4>
-        <ul>
-        {#each $meals as meal (meal.mealTitle + meal.calories)}
+    <h4>Logged Meals</h4>
+    <ul>
+        {#each $meals as meal, i (i)}
             {#if meal.entryId === entry.docId }
                 <li>
                     <p class="meal-title">{meal.mealTitle}</p>
@@ -30,7 +29,6 @@
             {/if}
         {/each}
     </ul>
-    {/if}
 
     <!-- Calories Status -->
     {#if entry.calories >= entry.calorieLimit * .95 && entry.calories <= entry.calorieLimit * 1.05}
