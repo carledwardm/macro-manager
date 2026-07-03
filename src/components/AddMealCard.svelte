@@ -1,6 +1,6 @@
 <script lang='ts'>
 	import { enhance } from "$app/forms";
-    import { entries } from "../firebase";
+    import { entries, meals } from "../firebase";
 
     let { entry, changeMode, mode } = $props();
     let textarea!: HTMLTextAreaElement;
@@ -40,8 +40,9 @@
                         }
                         return e;
                     });
-                    return updatedEntries.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+                    return updatedEntries;
                 });
+                meals.update((currentMeals) => [...currentMeals, mealData])
                 
             }
         }
