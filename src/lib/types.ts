@@ -18,13 +18,13 @@ export type macroData = {
 // Extends macroData with a document ID for rendering
 export type entryData = macroData & {
     docId: string;
+    meals?: mealData[];
 }
 
 export type mealData = {
-    docId: string;
+    mealTitle: string;
     calories: number;
     protein: number;
     carbs: number;
     fat: number;
-    sessionNotes?: string;
 }

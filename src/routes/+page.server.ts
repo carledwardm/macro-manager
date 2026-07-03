@@ -1,8 +1,9 @@
 import type { Actions } from './$types';
-import type { entryData, macroData } from '../lib/types';
-import { collection, doc, addDoc, setDoc, deleteDoc} from 'firebase/firestore';
+import type { entryData, macroData, mealData } from '../lib/types';
+import { collection, doc, addDoc, setDoc, deleteDoc, updateDoc, arrayUnion} from 'firebase/firestore';
 import { db } from '../firebase';
 
+// Parse add/edit whole entry forms
 const parseForm = (form: FormData): macroData => {
     const pounds = form.get('weight');
     return {
@@ -19,6 +20,17 @@ const parseForm = (form: FormData): macroData => {
         fatLimit: Number(form.get('fatLimit')),
         weight: pounds ? Number(pounds) : undefined,
         sessionNotes: form.get('sessionNotes') ? String(form.get('sessionNotes')) : undefined,
+    };
+};
+
+// Parse meal form
+const parseMeal = (form: FormData): mealData => {
+    return {
+        mealTitle: String(form.get('mealTitle')),
+        calories: Number(form.get('calories')),
+        protein: Number(form.get('protein')),
+        carbs: Number(form.get('carbs')),
+        fat: Number(form.get('fat')),
     };
 };
 
@@ -51,6 +63,26 @@ export const actions = {
         } catch (error) {
             console.error("Error updating document: ", error);
         } return;
+    },
+    addMeal: async (event) => {
+        const form = await event.request.formData();
+        const entryId = String(form.get('entryId')) || null;
+        if (entryId) {
+            try {
+                const mealData: mealData = parseMeal(form) as mealData;
+                const subCollectionRef = collection(db, "macroEntries", entryId, "meals")
+                await addDoc(subCollectionRef, {
+                    ...mealData,
+                })  
+                return {
+                    type: 'success',
+                    entry: { ...mealData }
+                }
+            } catch (error) {
+                console.error("Error submitting meal data: ", error);
+            } return;
+        }
+        return;
     },
     delete: async (event) => {
         const form = await event.request.formData();

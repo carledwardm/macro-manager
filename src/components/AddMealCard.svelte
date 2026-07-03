@@ -49,8 +49,8 @@
     <button class='x-button' onclick={() => changeMode(null)}>X</button>
     <h3>Add Meal Info</h3>
     <p>{entry.trainingDayType}</p>
-    <form method="POST" action="?/add" use:enhance={handleEnhance}>
-    <input type="hidden" name="docId" value={entry.docId} />
+    <form method="POST" action="?/addMeal" use:enhance={handleEnhance}>
+    <input type="hidden" name="entryId" value={entry.docId} />
     <!-- Add title of meal -->
     <label for='meal-title'>Meal Title</label>
     <input type="text" id="meal-title" name="mealTitle" required={true} maxlength="50"/>

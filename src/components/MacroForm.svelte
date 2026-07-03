@@ -68,7 +68,7 @@
     </div>
 
     <label for="weight">Current weight (lbs., optional):</label>
-    <input type="number" id="weight" name="weight" />
+    <input type="number" id="weight" name="weight" step="0.1"/>
     <label for="workout">Session Notes (workout information, etc., optional):</label>
     <textarea id="workout" name="sessionNotes" bind:this={textarea} oninput={autoResize} maxlength="500"></textarea>
     <button type="submit">Add Entry</button>
