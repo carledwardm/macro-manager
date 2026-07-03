@@ -10,10 +10,10 @@
 	let { children } = $props();
 
 	const getEntries = async (userId: string): Promise<entryData[]> => {
-    	const q = query(collection(db, "macroEntries"), where("authorId", "==", userId));
-    	const querySnapshot = await getDocs(q);
+    	const entryQuery = query(collection(db, "macroEntries"), where("authorId", "==", userId));
+    	const entriesSnapshot = await getDocs(entryQuery );
     	const entries: entryData[] = [];
-    	querySnapshot.forEach((doc) => {
+    	entriesSnapshot.forEach((doc) => {
         entries.push({ ...doc.data(), docId: doc.id } as entryData);
     });
     	return entries.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());

@@ -22,6 +22,8 @@ export type entryData = macroData & {
 }
 
 export type mealData = {
+    authorId: string;
+    entryId: string;
     mealTitle: string;
     calories: number;
     protein: number;

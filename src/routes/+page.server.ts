@@ -1,6 +1,6 @@
 import type { Actions } from './$types';
 import type { entryData, macroData, mealData } from '../lib/types';
-import { collection, doc, addDoc, setDoc, deleteDoc, updateDoc, arrayUnion} from 'firebase/firestore';
+import { collection, doc, addDoc, setDoc, deleteDoc, updateDoc, increment } from 'firebase/firestore';
 import { db } from '../firebase';
 
 // Parse add/edit whole entry forms
@@ -26,6 +26,8 @@ const parseForm = (form: FormData): macroData => {
 // Parse meal form
 const parseMeal = (form: FormData): mealData => {
     return {
+        authorId: String(form.get('authorId')),
+        entryId: String(form.get('entryId')),
         mealTitle: String(form.get('mealTitle')),
         calories: Number(form.get('calories')),
         protein: Number(form.get('protein')),
@@ -66,23 +68,27 @@ export const actions = {
     },
     addMeal: async (event) => {
         const form = await event.request.formData();
-        const entryId = String(form.get('entryId')) || null;
-        if (entryId) {
-            try {
-                const mealData: mealData = parseMeal(form) as mealData;
-                const subCollectionRef = collection(db, "macroEntries", entryId, "meals")
-                await addDoc(subCollectionRef, {
-                    ...mealData,
-                })  
-                return {
-                    type: 'success',
-                    entry: { ...mealData }
-                }
-            } catch (error) {
-                console.error("Error submitting meal data: ", error);
-            } return;
-        }
-        return;
+        try {
+            const mealData: mealData = parseMeal(form) as mealData;
+            const parentDocRef = doc(db, 'macroEntries', mealData.entryId);
+            const subCollectionRef = collection(db, "macroEntries", mealData.entryId, "meals");
+            await addDoc(subCollectionRef, {
+                ...mealData,
+            })  
+
+            await updateDoc(parentDocRef, {
+                calories: increment(mealData.calories),
+                protein: increment(mealData.protein),
+                carbs: increment(mealData.carbs),
+                fat: increment(mealData.fat),
+            })
+            return {
+                type: 'success',
+                entry: { ...mealData }
+            }
+        } catch (error) {
+            console.error("Error submitting meal data: ", error);
+        } return;
     },
     delete: async (event) => {
         const form = await event.request.formData();
