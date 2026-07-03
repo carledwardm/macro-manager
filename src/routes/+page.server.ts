@@ -36,6 +36,17 @@ const parseMeal = (form: FormData): mealData => {
     };
 };
 
+const parseDeleteMeal = (form: FormData) => {
+    return {
+        mealId: String(form.get('mealId')),
+        entryId: String(form.get('entryId')),
+        calories: Number(form.get('calories')),
+        protein: Number(form.get('protein')),
+        carbs: Number(form.get('carbs')),
+        fat: Number(form.get('fat')),
+    }    
+}
+
 export const actions = {
     submit: async (event) => {
         const form = await event.request.formData();
@@ -73,7 +84,7 @@ export const actions = {
             const parentDocRef = doc(db, 'macroEntries', mealData.entryId);
             const subCollectionRef = collection(db, "macroEntries", mealData.entryId, "meals");
             // Submit meal to subcollection
-            await addDoc(subCollectionRef, {
+            const docRef = await addDoc(subCollectionRef, {
                 ...mealData,
             })  
             // Update database totals for each macro
@@ -85,7 +96,7 @@ export const actions = {
             })
             return {
                 type: 'success',
-                mealData: { ...mealData }
+                mealData: { ...mealData, mealId: docRef.id }
             }
         } catch (error) {
             console.error("Error submitting meal data: ", error);
@@ -110,5 +121,33 @@ export const actions = {
         } catch (error) {
             console.error("Error deleting document: ", error);
         } return;
+    },
+    deleteMeal: async(event) => {
+        const form = await event.request.formData();
+        const mealData = parseDeleteMeal(form);
+        const parentDocRef = doc(db, 'macroEntries', mealData.entryId);
+        try {
+            const mealDocRef = doc(db, "macroEntries", mealData.entryId, "meals", mealData.mealId);
+            await deleteDoc(mealDocRef);
+            await updateDoc(parentDocRef, {
+                calories: increment(-mealData.calories),
+                protein: increment(-mealData.protein),
+                carbs: increment(-mealData.carbs),
+                fat: increment(-mealData.fat),
+            })
+            return {
+                type: "success",
+                mealId: mealData.mealId,
+                entryId: mealData.entryId,
+                macros: {
+                    calories: mealData.calories,
+                    protein: mealData.protein,
+                    carbs: mealData.carbs,
+                    fat: mealData.fat,
+                }
+            }
+        } catch (error) {
+            console.error("Error deleting meal", error);
+        }
     }
 } satisfies Actions;

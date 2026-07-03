@@ -22,6 +22,7 @@ export type entryData = macroData & {
 }
 
 export type mealData = {
+    mealId?: string;
     authorId: string;
     entryId: string;
     mealTitle: string;

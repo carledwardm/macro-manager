@@ -23,12 +23,9 @@
         return async ({ result, formElement }: { result: any; formElement: HTMLFormElement }) => {
             if (result.type === 'success') {
                 const mealData = result.data.mealData;
-                console.log("updating meals");
-                console.log(mealData);
                 entries.update((currentEntries) => {
                     const updatedEntries = currentEntries.map((e) => {
                         if (e.docId === entry.docId) {
-                            console.log(e);
                             let updatedEntry = {...e};
                             updatedEntry.calories += mealData.calories;
                             updatedEntry.protein += mealData.protein;

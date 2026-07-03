@@ -23,8 +23,11 @@
 			where("authorId", "==", userId)
 		);
 		const mealsSnapshot = await getDocs(mealsQuery);
-		const mealsData = mealsSnapshot.docs.map((doc) => doc.data() as mealData);
-		return mealsData; 
+		const mealsData = mealsSnapshot.docs.map((doc) => ({
+			...doc.data(),
+			mealId: doc.id, 
+		}));
+		return mealsData as mealData[]; 
 	}
 
 	onMount(() => {
