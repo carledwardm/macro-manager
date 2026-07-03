@@ -2,6 +2,7 @@
     import FullCard from "./FullCard.svelte";
     import EditCard from "./EditCard.svelte";
     import Delete from "./Delete.svelte"
+    import AddMealCard from "./AddMealCard.svelte"
 
     let { entry, changeMode, mode, activeEntryId } = $props();
     let macroTarget = $derived.by(() =>{
@@ -22,6 +23,7 @@
 
 <article class="card">
         <button class="edit-btn"onclick={() => {changeMode('edit', entry.docId)}}>Edit</button>
+        <button class="add-btn"onclick={() => {changeMode('add', entry.docId)}}>Add Meal</button>
         <h3>{entry.trainingDayType}</h3>
         <p>{new Date(entry.date).toLocaleDateString('en-US', { timeZone: 'UTC' })}</p>
         <p>Calories: {entry.calories} / {entry.calorieLimit}</p>
@@ -62,6 +64,11 @@
         <!-- Edit entry -->
         {#if mode === 'edit' && activeEntryId === entry.docId}
             <EditCard {entry} {changeMode} {mode}/>
+        {/if}
+
+        <!-- Add Meal -->
+        {#if mode === 'add' && activeEntryId === entry.docId}
+            <AddMealCard {entry} {changeMode} {mode}/>
         {/if}
 
 </article>
@@ -148,7 +155,7 @@
         }
     }
 
-    .edit-btn {
+    .edit-btn, .add-btn {
         color: var(--secondary-bg);
         background-color: var(--primary-text-color);
         border: 2px solid var(--primary-text-color);

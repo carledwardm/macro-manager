@@ -8,11 +8,11 @@
     let caloriesInput = $state(0);
     let calorieTotal = $derived(caloriesInput + entry.calories);
     let proteinInput = $state(0);
-    let proteinTotal = $derived(caloriesInput + entry.calories);
+    let proteinTotal = $derived(proteinInput + entry.protein);
     let carbsInput = $state(0);
-    let carbsTotal = $derived(caloriesInput + entry.calories);
+    let carbsTotal = $derived(carbsInput + entry.carbs);
     let fatInput = $state(0);
-    let fatTotal = $derived(caloriesInput + entry.calories);
+    let fatTotal = $derived(fatInput + entry.fat);
 
     function autoResize() {
         textarea.style.height = "auto";
@@ -45,9 +45,9 @@
 </script>
 
     
-<div class='edit-wrapper {mode === 'edit' ? "show" : ""}'>
+<div class='add-wrapper {mode === 'add' ? "show" : ""}'>
     <button class='x-button' onclick={() => changeMode(null)}>X</button>
-    <h3>Edit Entry</h3>
+    <h3>Add Meal Info</h3>
     <p>{entry.trainingDayType}</p>
     <form method="POST" action="?/add" use:enhance={handleEnhance}>
     <input type="hidden" name="docId" value={entry.docId} />
@@ -59,9 +59,9 @@
             <label for="calories">Calories:</label>
             <input type="number" bind:value={caloriesInput} id="calories" name="calories" required={true} />
         </div>
-        <div class='total-container'>
+        <div class='count-container'>
             <!-- Display new total before submission -->
-             <p>{calorieTotal}</p>
+             <p class='count'>{calorieTotal}</p>
         </div>
     </div>
     <div class='input-row'> 
@@ -69,9 +69,9 @@
             <label for="protein">Protein (g):</label>
             <input type="number" bind:value={proteinInput} id="protein" name="protein" required={true} />
         </div>
-        <div class='total-container'>
+        <div class='count-container'>
             <!-- Display new total before submission -->
-            <p>{proteinTotal}</p>
+            <p class='count'>{proteinTotal}</p>
         </div>
     </div>
     <div class="input-row">
@@ -79,19 +79,19 @@
             <label for="carbs">Carbs (g):</label>
             <input type="number" bind:value={carbsInput} id="carbs" name="carbs" required={true} />
         </div>
-        <div class='total-container'>
+        <div class='count-container'>
             <!-- Display new total before submission -->
-            <p>{carbsTotal}</p>
+            <p class='count'>{carbsTotal}</p>
         </div>
     </div>
     <div class='input-row'>
-        <div class='label-and-input'>
+        <div class='input-container'>
             <label for="fat">Fat (g):</label>
             <input type="number" bind:value={fatInput} id="fat" name="fat" required={true} />
         </div>
-        <div class='label-and-input'>
+        <div class='count-container'>
         <!-- Display new total before submission -->
-            <p>{fatTotal}</p>
+            <p class='count'>{fatTotal}</p>
         </div>
     </div>
     <button type="submit">Add Meal</button>
@@ -100,14 +100,14 @@
 
 <style lang="scss">
 
-    .edit-wrapper {
+    .add-wrapper {
         position: fixed;
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
         display: none;
         justify-content: center;
-        align-items: center;
+        align-items: flex-start;
         flex-direction: column;
         width: 95%;
         max-width: 600px;
@@ -123,6 +123,13 @@
         text-align: left;
         width: 100%;
         margin-bottom: 25px;
+    }
+
+    .count {
+        font-family: var(--secondary-font);
+        font-size: 16px;
+        font-weight: bold;
+        color: var(--accent-text-color);
     }
 
     form {
@@ -158,16 +165,24 @@
         position: relative;
         width: 100%;
         display: flex;
-        align-items: center;
-        justify-content: center;
+        align-items: flex-end;
+        justify-content: flex-start;
         flex-direction: row;
         gap: 10px;
     }
 
-    .input-row > .input-container {
+    .input-container {
         position: relative;
-        width: 50%;
-    } 
+        width: 100%;
+    }
+
+    .count-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100px;
+        height: 44px;
+    }
 
     textarea {
         min-height: 20px;
