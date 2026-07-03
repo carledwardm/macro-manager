@@ -1,5 +1,8 @@
 <script>
-    let {entry, macroTarget, changeMode, mode, activeEntryId } = $props();
+    import { meals } from "../firebase"
+    let {entry, macroTarget, changeMode, mode } = $props();
+
+    console.log($meals.length);
 </script>
 
 <article class={mode === 'view' ? "show" : ""}>
@@ -10,6 +13,24 @@
     <p>Protein: {entry.protein}g / {entry.proteinLimit}g</p>
     <p>Carbs: {entry.carbs}g / {entry.carbsLimit}g</p>
     <p>Fat: {entry.fat}g / {entry.fatLimit}g</p>
+
+    <!-- Meals Display -->
+    {#if $meals.length > 0}
+        <h4>Logged Meals</h4>
+        <ul>
+        {#each $meals as meal (meal.mealTitle + meal.calories)}
+            {#if meal.entryId === entry.docId }
+                <li>
+                    <p class="meal-title">{meal.mealTitle}</p>
+                    <p class="meal-macro">Calories: {meal.calories}</p>
+                    <p class="meal-macro">Protein: {meal.protein}</p>
+                    <p class="meal-macro">Carbs: {meal.carbs}</p>
+                    <p class="meal-macro">Fat: {meal.fat}</p>
+                </li>
+            {/if}
+        {/each}
+    </ul>
+    {/if}
 
     <!-- Calories Status -->
     {#if entry.calories >= entry.calorieLimit * .95 && entry.calories <= entry.calorieLimit * 1.05}
@@ -59,14 +80,51 @@
         font-family: var(--primary-font);
         font-size: 1.5rem;
     }
+
+    h4 {
+        font-family: var(--primary-font);
+        font-size: 1.2rem;
+        color: var(--primary-text-color);
+        margin-top: 20px;
+        margin-bottom: 10px;
+    }
     
     p {
         color: var(--primary-text-color);
         font-family: var(--secondary-font);
         font-size: 1rem;
-        width: 100%;
         text-wrap: wrap;
         word-wrap: break-word;
+    }
+
+    ul {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    li {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .meal-title {
+        font-family: var(--primary-font);
+        font-size: 16px;
+        font-weight: bold;
+        color: var(--accent-text-color);
+        width: 100%;
+        word-break: break-word;
+    }
+
+    .meal-macro {
+        font-family: var(--secondary-font);
+        font-size: 14px;
     }
 
     .show {
