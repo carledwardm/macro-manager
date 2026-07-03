@@ -2,30 +2,40 @@
 	import favicon from '$lib/assets/favicon.png';
 	import '../global.scss';
 	import { onAuthStateChanged } from 'firebase/auth';
-	import { auth, user, isAuthenticated, db, entries } from '../firebase';
+	import { auth, user, isAuthenticated, db, entries, meals } from '../firebase';
 	import { onMount } from 'svelte';
-	import { collection, getDocs, query, where } from 'firebase/firestore';
-	import type { entryData } from '$lib/types';
+	import { collection, collectionGroup, getDocs, query, where } from 'firebase/firestore';
+	import type { entryData, mealData } from '$lib/types';
 
 	let { children } = $props();
 
 	const getEntries = async (userId: string): Promise<entryData[]> => {
     	const entryQuery = query(collection(db, "macroEntries"), where("authorId", "==", userId));
     	const entriesSnapshot = await getDocs(entryQuery );
-    	const entries: entryData[] = [];
-    	entriesSnapshot.forEach((doc) => {
-        entries.push({ ...doc.data(), docId: doc.id } as entryData);
-    });
-    	return entries.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    	const entries = entriesSnapshot.docs.map((doc) => ({ ...doc.data(), docId: doc.id } as entryData));
+		const entriesData =  entries.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    	return entriesData;
 	};
+
+	const getMeals = async (userId: string): Promise<mealData[]> => {
+		const mealsQuery = query(
+			collectionGroup(db, "meals"),
+			where("authorId", "==", userId)
+		);
+		const mealsSnapshot = await getDocs(mealsQuery);
+		const mealsData = mealsSnapshot.docs.map((doc) => doc.data() as mealData);
+		return mealsData; 
+	}
 
 	onMount(() => {
 		const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
 			if (firebaseUser) {
 				user.set(firebaseUser);
 				isAuthenticated.set(true);
-				const data = await getEntries(firebaseUser.uid);
-				entries.set(data);
+				const entriesData = await getEntries(firebaseUser.uid);
+				const mealsData = await getMeals(firebaseUser.uid);
+				entries.set(entriesData);
+				meals.set(mealsData);
 			} else {
 				user.set(null);
 				isAuthenticated.set(false);
