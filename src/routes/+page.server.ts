@@ -72,10 +72,11 @@ export const actions = {
             const mealData: mealData = parseMeal(form) as mealData;
             const parentDocRef = doc(db, 'macroEntries', mealData.entryId);
             const subCollectionRef = collection(db, "macroEntries", mealData.entryId, "meals");
+            // Submit meal to subcollection
             await addDoc(subCollectionRef, {
                 ...mealData,
             })  
-
+            // Update database totals for each macro
             await updateDoc(parentDocRef, {
                 calories: increment(mealData.calories),
                 protein: increment(mealData.protein),
@@ -84,7 +85,7 @@ export const actions = {
             })
             return {
                 type: 'success',
-                entry: { ...mealData }
+                mealData: { ...mealData }
             }
         } catch (error) {
             console.error("Error submitting meal data: ", error);

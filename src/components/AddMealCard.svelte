@@ -22,17 +22,27 @@
     const handleEnhance = () => {
         return async ({ result, formElement }: { result: any; formElement: HTMLFormElement }) => {
             if (result.type === 'success') {
+                const mealData = result.data.mealData;
+                console.log("updating meals");
+                console.log(mealData);
                 entries.update((currentEntries) => {
                     const updatedEntries = currentEntries.map((e) => {
                         if (e.docId === entry.docId) {
-                            return { ...e, ...result.data.entry };
+                            console.log(e);
+                            let updatedEntry = {...e};
+                            updatedEntry.calories += mealData.calories;
+                            updatedEntry.protein += mealData.protein;
+                            updatedEntry.carbs += mealData.carbs;
+                            updatedEntry.fat += mealData.fat;
+                            formElement.reset();
+                            changeMode(null);
+                            return { ...updatedEntry };
                         }
                         return e;
                     });
                     return updatedEntries.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
                 });
-                formElement.reset();
-                changeMode(null);
+                
             }
         }
     }
@@ -44,7 +54,6 @@
     });
 </script>
 
-    
 <div class='add-wrapper {mode === 'add' ? "show" : ""}'>
     <button class='x-button' onclick={() => changeMode(null)}>X</button>
     <h3>Add Meal Info</h3>
