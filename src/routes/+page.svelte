@@ -5,7 +5,7 @@
     import LoadMore from "../components/LoadMore.svelte";
     import { entries } from '../firebase'
 
-    let mode = $state<'view' | 'delete' | 'edit' | null>(null);
+    let mode = $state<'view' | 'delete' | 'edit' | 'add' | null>(null);
     let activeEntryId = $state<String | null>(null)
     let cardDisplayCount = $state<number>(9);
 

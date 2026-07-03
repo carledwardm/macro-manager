@@ -19,3 +19,12 @@ export type macroData = {
 export type entryData = macroData & {
     docId: string;
 }
+
+export type mealData = {
+    docId: string;
+    calories: number;
+    protein: number;
+    carbs: number;
+    fat: number;
+    sessionNotes?: string;
+}

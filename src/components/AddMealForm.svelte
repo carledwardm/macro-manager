@@ -1,0 +1,211 @@
+<script lang='ts'>
+	import { enhance } from "$app/forms";
+    import { entries } from "../firebase";
+
+    let { entry, changeMode, mode } = $props();
+    let textarea!: HTMLTextAreaElement;
+
+    let caloriesInput = $state(0);
+    let calorieTotal = $derived(caloriesInput + entry.calories);
+    let proteinInput = $state(0);
+    let proteinTotal = $derived(caloriesInput + entry.calories);
+    let carbsInput = $state(0);
+    let carbsTotal = $derived(caloriesInput + entry.calories);
+    let fatInput = $state(0);
+    let fatTotal = $derived(caloriesInput + entry.calories);
+
+    function autoResize() {
+        textarea.style.height = "auto";
+        textarea.style.height = textarea.scrollHeight + "px";
+    }
+
+    const handleEnhance = () => {
+        return async ({ result, formElement }: { result: any; formElement: HTMLFormElement }) => {
+            if (result.type === 'success') {
+                entries.update((currentEntries) => {
+                    const updatedEntries = currentEntries.map((e) => {
+                        if (e.docId === entry.docId) {
+                            return { ...e, ...result.data.entry };
+                        }
+                        return e;
+                    });
+                    return updatedEntries.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+                });
+                formElement.reset();
+                changeMode(null);
+            }
+        }
+    }
+
+    $effect(() => {
+        if (textarea && mode === 'add') {
+        autoResize();
+        }
+    });
+</script>
+
+    
+<div class='edit-wrapper {mode === 'edit' ? "show" : ""}'>
+    <button class='x-button' onclick={() => changeMode(null)}>X</button>
+    <h3>Edit Entry</h3>
+    <p>{entry.trainingDayType}</p>
+    <form method="POST" action="?/add" use:enhance={handleEnhance}>
+    <input type="hidden" name="docId" value={entry.docId} />
+    <!-- Add title of meal -->
+    <label for='meal-title'>Meal Title</label>
+    <input type="text" id="meal-title" name="mealTitle" required={true} maxlength="50"/>
+    <div class="input-row">
+        <div class='input-container'>
+            <label for="calories">Calories:</label>
+            <input type="number" bind:value={caloriesInput} id="calories" name="calories" required={true} />
+        </div>
+        <div class='total-container'>
+            <!-- Display new total before submission -->
+             <p>{calorieTotal}</p>
+        </div>
+    </div>
+    <div class='input-row'> 
+        <div class='input-container'>
+            <label for="protein">Protein (g):</label>
+            <input type="number" bind:value={proteinInput} id="protein" name="protein" required={true} />
+        </div>
+        <div class='total-container'>
+            <!-- Display new total before submission -->
+            <p>{proteinTotal}</p>
+        </div>
+    </div>
+    <div class="input-row">
+        <div class='input-container'>
+            <label for="carbs">Carbs (g):</label>
+            <input type="number" bind:value={carbsInput} id="carbs" name="carbs" required={true} />
+        </div>
+        <div class='total-container'>
+            <!-- Display new total before submission -->
+            <p>{carbsTotal}</p>
+        </div>
+    </div>
+    <div class='input-row'>
+        <div class='label-and-input'>
+            <label for="fat">Fat (g):</label>
+            <input type="number" bind:value={fatInput} id="fat" name="fat" required={true} />
+        </div>
+        <div class='label-and-input'>
+        <!-- Display new total before submission -->
+            <p>{fatTotal}</p>
+        </div>
+    </div>
+    <button type="submit">Add Meal</button>
+</form>
+</div>
+
+<style lang="scss">
+
+    .edit-wrapper {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        width: 95%;
+        max-width: 600px;
+        background-color: var(--secondary-bg);
+        padding: 25px;
+        border-radius: 5px;
+        border: 2px solid  var(--accent-text-color);
+    }
+
+    h3 {
+        font-family: var(--primary-font);
+        color: var(--primary-text-color);
+        text-align: left;
+        width: 100%;
+        margin-bottom: 25px;
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        max-width: 600px;
+        height: auto;
+    }
+
+    label {
+        font-family: var(--secondary-font);
+        color: var(--primary-text-color);
+        text-align: left;
+        width: 100%;
+    }
+
+    input, textarea {
+        background-color: var(--form-input-color);
+        color: white;
+        outline: none;
+        border: none;
+        border-radius: 2px;
+        width: 100%;
+        padding: 2px 10px;
+        font-family: var(--secondary-font);
+        margin: 10px 0;
+    }
+
+    .input-row {
+        position: relative;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: row;
+        gap: 10px;
+    }
+
+    .input-row > .input-container {
+        position: relative;
+        width: 50%;
+    } 
+
+    textarea {
+        min-height: 20px;
+        max-width: 100%;
+    }
+
+    button {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--accent-text-color);
+        color: var(--primary-bg);
+        border: none;
+        border-radius: 2px;
+        padding: 5px 10px;
+        font-size: 18px;
+        font-weight: bold;
+        width: 100%;
+        margin-top: 25px;
+    }
+
+    .x-button {
+        background-color: transparent;
+        border: none;
+        font-family: var(--primary-font);
+        color: var(--primary-text-color);
+        font-weight: bold;
+        font-size: 20px;
+        margin-left: auto;
+        text-align: right;
+        cursor: pointer;
+        transition: color 0.2s ease-in-out;
+
+        &:hover {
+            color: var(--accent-text-color);
+        }
+    }
+
+    .show {
+        display: flex;
+    }
+
+</style>
