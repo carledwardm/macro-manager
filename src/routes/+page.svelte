@@ -3,6 +3,7 @@
     import Card from '../components/Card.svelte';
     import MacroForm from "../components/MacroForm.svelte";
     import LoadMore from "../components/LoadMore.svelte";
+    import foodImage from "../lib/assets/food.png";
     import { entries } from '../firebase'
 
     let mode = $state<'view' | 'delete' | 'edit' | 'add' | null>(null);
@@ -23,8 +24,11 @@
 <main>
     <section class="intro-section">
         <div class="text-container">
-        <h1>Welcome to <span>Macro-Manager</span></h1>
-        <p>Track and manage your <span>calories, macros</span> and <span>workouts</span> with ease.</p>
+            <h1>Welcome to <span>Macro-Manager</span></h1>
+            <p>Track and manage your <span>calories, macros</span> and <span>workouts</span> with ease.</p>
+        </div>
+        <div class='image-container'>
+            <img src={foodImage} alt="image of healthy food">
         </div>
     </section>
     <section class='form-section'>
@@ -46,8 +50,8 @@
 
 <style>
     main {
-        /* background-color: var(--primary-bg); */
-        background: linear-gradient(to right,rgb(20, 20, 20) 0%, var(--primary-bg) 50%, rgb(20, 20, 20) 100%);
+        background-color: var(--primary-bg);
+        /* background: linear-gradient(to right,rgb(20, 20, 20) 0%, var(--primary-bg) 50%, rgb(20, 20, 20) 100%); */
         min-height: calc(100vh - 70px);
         margin-top: 70px;
         display: flex;
@@ -55,6 +59,25 @@
         align-items: center;
         flex-direction: column;
         padding: 120px 25px;
+    }
+
+    section {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        width: 100%;
+        max-width: 1000px;
+        min-height: 200px;
+        margin: 50px 0;
+    }
+
+    .intro-section {
+        display: flex;
+
+        @media screen and (min-width: 700px) {
+            flex-direction: row;
+        }
     }
 
     h1 {
@@ -68,10 +91,11 @@
 
     .text-container {
         display: flex;
+        flex: 1;
         flex-direction: column;
         align-items: flex-start;
-        width: 100%;
         max-width: 1000px;
+        z-index: 100;
     }
 
 
@@ -85,6 +109,17 @@
         font-size: 1.25rem;
     }
 
+    .image-container {
+        width: 350px;
+        flex-shrink: 0;
+
+    }
+
+    img {
+        width: 100%;
+        height: auto;
+    }
+
     /* Temporary styling */
     h2 {
         color: white;
@@ -95,17 +130,6 @@
         max-width: 1000px;
         text-shadow: 3px 3px 5px var(--text-shadow);
 
-    }
-
-    section {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-direction: column;
-        width: 100%;
-        max-width: 1200px;
-        min-height: 200px;
-        margin: 50px 0;
     }
 
     .card-display {
