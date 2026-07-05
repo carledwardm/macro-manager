@@ -111,7 +111,8 @@
         background-color: var(--secondary-bg);
         padding: 25px;
         border-radius: 2px;
-        border: 2px solid  var(--accent-text-color);
+        border: 1px solid  var(--border-color);
+        box-shadow: 6px 6px 10px var(--shadow);
         z-index: 100;
     }
 

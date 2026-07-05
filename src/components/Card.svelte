@@ -89,7 +89,8 @@
 <style lang="scss">
     .card {
         background-color: var(--secondary-bg);
-        border-radius: 5px;
+        border-radius: 2px;
+        border: 1px solid var(--border-color);
         padding: 20px;
         display: flex;
         justify-content: center;
@@ -100,7 +101,7 @@
         width: 100%;
         max-width: 400px;
         min-height: 375px;
-        
+        box-shadow: 6px 6px 10px var(--shadow);
     }
 
     h3 {

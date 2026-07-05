@@ -42,9 +42,10 @@
         left: 50%;
         transform: translate(-50%, -50%);
         background-color: var(--secondary-bg);
-        border: 2px solid var(--accent-text-color);
+        border: 1px solid var(--border-color);
         border-radius: 2px;
         padding: 25px;
+        box-shadow: 6px 6px 10px var(--shadow);
     }
 
     .delete-btn {

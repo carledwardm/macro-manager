@@ -96,9 +96,9 @@
 <style lang="scss">
     article {
         background-color: var(--secondary-bg);
-        border: 2px solid var(--border-color);
+        border: 1px solid var(--border-color);
         border-radius: 2px;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        box-shadow: 6px 6px 10px var(--shadow);
         display: none;
         justify-content: center;
         align-items: start;

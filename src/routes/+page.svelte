@@ -46,7 +46,8 @@
 
 <style>
     main {
-        background-color: var(--primary-bg);
+        /* background-color: var(--primary-bg); */
+        background: linear-gradient(to right,rgb(20, 20, 20) 0%, var(--primary-bg) 50%, rgb(20, 20, 20) 100%);
         min-height: calc(100vh - 70px);
         margin-top: 70px;
         display: flex;
@@ -62,6 +63,7 @@
         font-size: 2.5rem;
         margin-bottom: 10px;
         text-align: left;
+        text-shadow: 3px 3px 5px var(--text-shadow);
     }
 
     .text-container {
@@ -91,6 +93,8 @@
         text-align: left;
         width: 100%;
         max-width: 1000px;
+        text-shadow: 3px 3px 5px var(--text-shadow);
+
     }
 
     section {

@@ -6,7 +6,10 @@
 
 <header>
     <div class="header-container">
+    <a href="/" aria-label="home">
         <img src={logo} alt="Logo of arm curling apple" />
+    </a>
+        
         <SignIn />
    </div>
 </header>

@@ -121,8 +121,9 @@
         max-width: 600px;
         background-color: var(--secondary-bg);
         padding: 25px;
-        border-radius: 5px;
-        border: 2px solid  var(--accent-text-color);
+        border-radius: 2px;
+        border: 1px solid  var(--border-color);
+        box-shadow: 6px 6px 10px var(--shadow);
         z-index: 100;
     }
 
