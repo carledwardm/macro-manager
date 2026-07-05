@@ -114,7 +114,7 @@
     h3 {
         color: var(--accent-text-color);
         font-family: var(--primary-font);
-        font-size: 1.5rem;
+        font-size: 1.25rem;
         margin-bottom: 10px;
     }
 

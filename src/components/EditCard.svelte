@@ -38,7 +38,7 @@
     
 <div class='edit-wrapper {mode === 'edit' ? "show" : ""}'>
     <button class='x-button' onclick={() => changeMode(null)}>X</button>
-    <h3>Edit Entry</h3>
+    <h3>Edit <span>{entry.trainingDayType}</span></h3>
     <form method="POST" action="?/edit" use:enhance={handleEnhance}>
     <input type="hidden" name="docId" value={entry.docId} />
     <input type="hidden" name="authorId" value={entry.authorId} />
@@ -114,10 +114,15 @@
 
     h3 {
         font-family: var(--primary-font);
+        font-size: 1.25rem;
         color: var(--primary-text-color);
         text-align: left;
         width: 100%;
         margin-bottom: 25px;
+    }
+    
+    span {
+        color: var(--accent-text-color);
     }
 
     form {

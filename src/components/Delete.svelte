@@ -19,8 +19,8 @@
 
 <div class='confirm-delete {mode === 'delete' ? 'show' : ''}'>
     <button class='x-button' onclick={() => changeMode(null)}>X</button>
-    <p>Are you sure you want to delete this entry?</p>
     <p><span>{entry.trainingDayType}</span> - {entry.date}</p>
+    <p>Are you sure you want to delete this entry?</p>
     <form method="POST" action="?/delete" use:enhance={handleDelete} class="delete-form">
         <input type="hidden" name="docId" value={entry.docId} />
         <button class='delete-btn'type="submit">Delete Entry</button>

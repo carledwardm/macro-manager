@@ -55,7 +55,7 @@
 <div class='add-wrapper {mode === 'add' ? "show" : ""}'>
     <button class='x-button' onclick={() => changeMode(null)}>X</button>
     <h3>Add Meal Info</h3>
-    <p>{entry.trainingDayType}</p>
+    <p class='meal-title'>{entry.trainingDayType}</p>
     <form method="POST" action="?/addMeal" use:enhance={handleEnhance}>
     <input type="hidden" name="entryId" value={entry.docId} />
     <input type="hidden" name="authorId" value={entry.authorId} />
@@ -125,12 +125,20 @@
 
     h3 {
         font-family: var(--primary-font);
+        font-size: 1.25rem;
         color: var(--primary-text-color);
         text-align: left;
         width: 100%;
         margin-bottom: 25px;
     }
 
+    .meal-title {
+        color: var(--accent-text-color);
+        font-family: var(--primary-font);
+        font-weight: bold;
+        font-size: 1.15rem;
+        margin-bottom: 15px;
+    }
     .count {
         font-family: var(--secondary-font);
         font-size: 16px;
