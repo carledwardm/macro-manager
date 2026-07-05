@@ -28,7 +28,7 @@
             <p>Track and manage your <span>calories, macros</span> and <span>workouts</span> with ease.</p>
         </div>
         <div class='image-container'>
-            <img src={foodImage} alt="image of healthy food">
+            <img src={foodImage} alt="Healthy Food">
         </div>
     </section>
     <section class='form-section'>
