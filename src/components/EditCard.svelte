@@ -98,15 +98,11 @@
 <style lang="scss">
 
     .edit-wrapper {
-        position: fixed;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
         display: none;
         justify-content: center;
         align-items: center;
         flex-direction: column;
-        width: 95%;
+        width: 100%;
         max-width: 600px;
         background-color: var(--secondary-bg);
         padding: 30px;

@@ -30,17 +30,13 @@
 <style lang="scss">
     .confirm-delete {
         display: none;
-        width: 95%;
+        width: 100%;
         max-width: 350px;
         min-height: 250px;
         justify-content: space-between;
         align-items: flex-start;
         flex-direction: column;
         gap: 15px;
-        position: fixed;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
         background-color: var(--secondary-bg);
         border: 1px solid var(--border-color);
         border-radius: 2px;

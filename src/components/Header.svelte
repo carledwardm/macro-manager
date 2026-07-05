@@ -26,6 +26,7 @@
         justify-content: center;
         position: fixed;
         top: 0;
+        z-index: 1000;
     }
 
     .header-container {

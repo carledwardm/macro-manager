@@ -21,6 +21,27 @@
     
 </script>
 
+        <!-- Full Card component import with arguments -->
+         {#if mode === 'view' && activeEntryId === entry.docId}
+            <FullCard {entry} {macroTarget} {mode} {changeMode} />
+        {/if}
+
+        
+        <!-- Delete verification box -->
+        {#if mode === 'delete' && activeEntryId === entry.docId}
+            <Delete {entry} {changeMode} {mode}/>
+        {/if}
+
+        <!-- Edit entry -->
+        {#if mode === 'edit' && activeEntryId === entry.docId}
+            <EditCard {entry} {changeMode} {mode}/>
+        {/if}
+
+        <!-- Add Meal -->
+        {#if mode === 'add' && activeEntryId === entry.docId}
+            <AddMealCard {entry} {changeMode} {mode}/>
+        {/if}
+
 <article class="card">
         <div class="btn-row top-btn-row">
             <button class="top-btn"onclick={() => {changeMode('edit', entry.docId)}} aria-label="edit entry">
@@ -64,28 +85,8 @@
             
         </div>
 
-        <!-- Full Card component import with arguments -->
-         {#if mode === 'view' && activeEntryId === entry.docId}
-            <FullCard {entry} {macroTarget} {mode} {changeMode} />
-        {/if}
-        
-        <!-- Delete verification box -->
-        {#if mode === 'delete' && activeEntryId === entry.docId}
-            <Delete {entry} {changeMode} {mode}/>
-        {/if}
-
-        <!-- Edit entry -->
-        {#if mode === 'edit' && activeEntryId === entry.docId}
-            <EditCard {entry} {changeMode} {mode}/>
-        {/if}
-
-        <!-- Add Meal -->
-        {#if mode === 'add' && activeEntryId === entry.docId}
-            <AddMealCard {entry} {changeMode} {mode}/>
-        {/if}
-
 </article>
-
+        
 <style lang="scss">
     .card {
         background-color: var(--secondary-bg);
