@@ -106,13 +106,14 @@
         flex-wrap: wrap;
         gap: 10px;
         padding: 30px;
+        margin-top: 50px;
         width: 95%;
         max-width: 600px;
         min-height: 450px;
         position: fixed;
-        top: 50%;
+        top: 10vh;
         left: 50%;
-        transform: translate(-50%, -50%);
+        transform: translate(-50%);
         z-index: 100;
     }
 
