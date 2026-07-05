@@ -128,7 +128,7 @@
         border-radius: 2px;
         padding: 3px 10px;
         font-size: 14px;
-        font-weight: bold;
+        font-weight: 500;
         width: 100%;
         margin-top: 25px;
         cursor: pointer;

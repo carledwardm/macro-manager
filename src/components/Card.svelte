@@ -135,7 +135,7 @@
         border: none;
         border-radius: 2px;
         font-family: var(--primary-font);
-        font-weight: bold;
+        font-weight: 500;
         font-size: 12px;
         padding: 3px 5px;
         color: var(--secondary-bg);

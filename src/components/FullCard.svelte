@@ -48,7 +48,7 @@
                             {meal.mealTitle}
                         </p>
                         <!-- Delete meals -->
-                        <form method='POST' use:enhance={handleDelete} action="?/deleteMeal">
+                        <form method='POST' use:enhance={handleDelete} action="?/deleteMeal" class="delete-meal">
                             <input type="hidden" name="mealId" value={meal.mealId}/>
                             <input type="hidden" name="entryId" value={meal.entryId} />
                             <input type="hidden" name="calories" value={meal.calories} />
@@ -159,8 +159,8 @@
         display: flex;
         width: 100%;
         justify-content: flex-start;
-        align-items: center;
-        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 25px;
     }
 
     .meal-title {
@@ -168,7 +168,6 @@
         font-size: 18px;
         font-weight: bold;
         color: var(--accent-text-color);
-        margin-right: 25px;
         word-break: break-word;
     }
 
@@ -196,6 +195,11 @@
         &:hover {
             color: var(--accent-text-color);
         }
+    }
+
+    .delete-meal {
+        width: 20%;
+        margin-top: 5px;
     }
 
     .check, .caution, .x-mark {

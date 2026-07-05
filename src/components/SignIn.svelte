@@ -89,7 +89,7 @@
     border-radius: 2px;
     padding: 5px 10px;
     font-family: 'Roboto', sans-serif;
-    font-weight: bold;
+    font-weight: 500;
     font-size: 12px;
     cursor: pointer;
     transition: all 0.2s ease;

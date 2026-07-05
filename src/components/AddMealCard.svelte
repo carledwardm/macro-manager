@@ -206,8 +206,9 @@
         border-radius: 2px;
         padding: 3px 10px;
         font-size: 14px;
-        font-weight: bold;
-        width: 100%;
+        cursor: pointer;
+        font-weight: 500;
+        width: 100%;    
         margin-top: 25px;
         transition: all 0.2s ease-in-out;
 
