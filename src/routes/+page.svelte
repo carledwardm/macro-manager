@@ -129,7 +129,7 @@
         width: 100%;
         max-width: 1000px;
         text-shadow: 3px 3px 5px var(--text-shadow);
-
+        margin-bottom: 50px;
     }
 
     .card-display {
@@ -142,7 +142,6 @@
         gap: 20px;
         width: 100%;
         max-width: 1000px;
-        padding: 25px 0;
         justify-content: center;
         align-items: center;
     }

@@ -109,7 +109,7 @@
         width: 95%;
         max-width: 600px;
         background-color: var(--secondary-bg);
-        padding: 25px;
+        padding: 30px;
         border-radius: 2px;
         border: 1px solid  var(--border-color);
         box-shadow: 6px 6px 10px var(--shadow);
@@ -207,6 +207,7 @@
         font-weight: bold;
         font-size: 20px;
         margin-left: auto;
+        margin-top: 0;
         text-align: right;
         cursor: pointer;
         transition: color 0.2s ease-in-out;

@@ -105,7 +105,7 @@
         flex-direction: column;
         flex-wrap: wrap;
         gap: 10px;
-        padding: 25px;
+        padding: 30px;
         width: 95%;
         max-width: 600px;
         min-height: 450px;
@@ -120,6 +120,7 @@
         color: var(--accent-text-color);
         font-family: var(--primary-font);
         font-size: 1.5rem;
+        margin-bottom: 10px;
     }
 
     h4 {

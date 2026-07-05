@@ -21,7 +21,7 @@
     <button class='x-button' onclick={() => changeMode(null)}>X</button>
     <p>Are you sure you want to delete this entry?</p>
     <p><span>{entry.trainingDayType}</span> - {entry.date}</p>
-    <form method="POST" action="?/delete" use:enhance={handleDelete}>
+    <form method="POST" action="?/delete" use:enhance={handleDelete} class="delete-form">
         <input type="hidden" name="docId" value={entry.docId} />
         <button class='delete-btn'type="submit">Delete Entry</button>
     </form>
@@ -33,7 +33,7 @@
         width: 95%;
         max-width: 350px;
         min-height: 250px;
-        justify-content: center;
+        justify-content: space-between;
         align-items: flex-start;
         flex-direction: column;
         gap: 15px;
@@ -44,8 +44,13 @@
         background-color: var(--secondary-bg);
         border: 1px solid var(--border-color);
         border-radius: 2px;
-        padding: 25px;
+        padding: 30px;
         box-shadow: 6px 6px 10px var(--shadow);
+    }
+
+    .delete-form {
+        display: flex;
+        align-items: center;
     }
 
     .delete-btn {
@@ -57,7 +62,6 @@
         font-size: 12px;
         padding: 3px 5px;
         border: 2px solid var(--x-mark);
-        margin-top: 25px;
         cursor: pointer;
         z-index: 100;
         transition: all 0.2s ease-in-out;
@@ -106,10 +110,6 @@
         &:hover {
             color: var(--accent-text-color);
         }
-    }
-
-    .confirm-delete > .delete-btn {
-        margin-top: 25px;
     }
 
     .show {

@@ -93,11 +93,11 @@
         border: 1px solid var(--border-color);
         padding: 20px;
         display: flex;
-        justify-content: center;
+        justify-content: space-evenly;
         align-items: start;
         flex-direction: column;
         gap: 10px;
-        padding: 25px;
+        padding: 30px;
         width: 100%;
         max-width: 400px;
         min-height: 375px;
@@ -108,6 +108,7 @@
         color: var(--accent-text-color);
         font-family: var(--primary-font);
         font-size: 1.5rem;
+        margin-bottom: 10px;
     }
     
     p {
