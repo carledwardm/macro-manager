@@ -95,7 +95,6 @@
         flex-direction: column;
         align-items: flex-start;
         max-width: 1000px;
-        z-index: 100;
     }
 
 
