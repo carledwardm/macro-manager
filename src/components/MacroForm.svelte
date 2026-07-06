@@ -82,6 +82,7 @@
         align-items: center;
         width: 100%;
         max-width: 1000px;
+        animation: fadeInUp 0.2s ease-in-out;
     }
 
     label {
@@ -133,6 +134,7 @@
         margin-top: 25px;
         cursor: pointer;
         transition: all 0.2s ease-in-out;
+        
 
         &:hover {
             background-color: var(--primary-bg);

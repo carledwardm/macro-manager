@@ -117,6 +117,7 @@
     img {
         width: 100%;
         height: auto;
+        animation: fadeInUp 0.2s ease-in-out;
     }
 
     /* Temporary styling */

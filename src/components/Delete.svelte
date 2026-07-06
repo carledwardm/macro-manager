@@ -42,6 +42,7 @@
         border-radius: 2px;
         padding: 30px;
         box-shadow: 6px 6px 10px var(--shadow);
+        animation: fadeInUp 0.2s ease-in-out;
     }
 
     .delete-form {

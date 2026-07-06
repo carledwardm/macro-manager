@@ -25,7 +25,8 @@
         border-radius: 5px;
         gap: 10px;
         padding: 5px;
-        transition: all 0.2s ease-in-out; /* Tip: set to 'all' to smooth out borders/backgrounds together */
+        transition: all 0.2s ease-in-out; 
+        animation: fadeInUp 0.2s ease-in-out;
     
         svg path {
             fill: var(--primary-bg);

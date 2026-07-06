@@ -109,6 +109,7 @@
         width: 100%;
         max-width: 600px;
         min-height: 450px;
+        animation: fadeInUp 0.2s ease-in-out;
     }
 
     h3 {

@@ -103,6 +103,7 @@
         max-width: 400px;
         min-height: 375px;
         box-shadow: 6px 6px 10px var(--shadow);
+        animation: fadeInUp 0.2s ease-in-out;
     }
 
     h3 {
@@ -269,4 +270,5 @@
     .confirm-delete > .delete-btn {
         margin-top: 25px;
     }
+
 </style>

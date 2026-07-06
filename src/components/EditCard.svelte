@@ -110,6 +110,7 @@
         border: 1px solid  var(--border-color);
         box-shadow: 6px 6px 10px var(--shadow);
         z-index: 100;
+        animation: fadeInUp 0.2s ease-in-out;
     }
 
     h3 {
