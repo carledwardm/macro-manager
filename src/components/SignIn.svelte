@@ -61,7 +61,7 @@
     height: 30px;
     font-family: 'Roboto', sans-serif;
     font-weight: 500;
-    font-size: 12px;
+    font-size: 0.75rem;
     cursor: pointer;
     transition: all 0.2s ease;
   }
@@ -79,7 +79,7 @@
   p {
     color: var(--primary-text-color);
     font-family: var(--primary-font);
-    font-size: 14px;
+    font-size: 0.875rem;
   }
 
   .sign-out-btn {
@@ -90,7 +90,7 @@
     padding: 5px 10px;
     font-family: 'Roboto', sans-serif;
     font-weight: 500;
-    font-size: 12px;
+    font-size: 0.75rem;
     cursor: pointer;
     transition: all 0.2s ease;
 

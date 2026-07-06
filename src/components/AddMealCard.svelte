@@ -102,7 +102,7 @@
             <p class='count'>{fatTotal}</p>
         </div>
     </div>
-    <button type="submit">Add Meal</button>
+    <button type="submit" class="add-btn">Add Meal</button>
 </form>
 </div>
 
@@ -142,7 +142,7 @@
     }
     .count {
         font-family: var(--secondary-font);
-        font-size: 16px;
+        font-size: 1rem;
         font-weight: bold;
         color: var(--accent-text-color);
     }
@@ -204,14 +204,14 @@
         max-width: 100%;
     }
 
-    button {
+    .add-btn {
         font-family: 'Inter', sans-serif;
         background-color: var(--accent-text-color);
         color: var(--primary-bg);
         border: none;
         border-radius: 2px;
         padding: 3px 10px;
-        font-size: 14px;
+        font-size: 0.875rem;
         cursor: pointer;
         font-weight: 500;
         width: 100%;    
@@ -237,7 +237,7 @@
         font-family: var(--primary-font);
         color: var(--primary-text-color);
         font-weight: bold;
-        font-size: 20px;
+        font-size: 1.25rem;
         margin-left: auto;
         margin-top: 0;
         text-align: right;

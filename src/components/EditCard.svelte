@@ -91,7 +91,7 @@
     <input type="number" value={entry.weight} id="weight" name="weight" />
     <label for="workout">Session Notes (workout information, etc.):</label>
     <textarea id="workout" name="sessionNotes" bind:this={textarea} oninput={autoResize} maxlength="500">{entry.sessionNotes}</textarea>
-    <button type="submit">Edit Entry</button>
+    <button type="submit" class="edit-btn">Edit Entry</button>
 </form>
 </div>
 
@@ -175,14 +175,14 @@
         max-width: 100%;
     }
 
-    button {
+    .edit-btn {
         font-family: 'Inter', sans-serif;
         background-color: var(--accent-text-color);
         color: var(--primary-bg);
         border: none;
         border-radius: 2px;
         padding: 3px 10px;
-        font-size: 14px;
+        font-size: 0.875rem;
         font-weight: 500;
         width: 100%;
         margin-top: 25px;
@@ -207,7 +207,7 @@
         font-family: var(--primary-font);
         color: var(--primary-text-color);
         font-weight: bold;
-        font-size: 20px;
+        font-size: 1.25rem;
         margin-left: auto;
         margin-top: 0;
         text-align: right;

@@ -19,7 +19,7 @@
 
 <div class='confirm-delete {mode === 'delete' ? 'show' : ''}'>
     <button class='x-button' onclick={() => changeMode(null)}>X</button>
-    <p><span>{entry.trainingDayType}</span> - {entry.date}</p>
+    <p><span class="entry-title">{entry.trainingDayType}</span> - {entry.date}</p>
     <p>Are you sure you want to delete this entry?</p>
     <form method="POST" action="?/delete" use:enhance={handleDelete} class="delete-form">
         <input type="hidden" name="docId" value={entry.docId} />
@@ -56,7 +56,7 @@
         border-radius: 5px;
         font-family: var(--primary-font);
         font-weight: 500;
-        font-size: 12px;
+        font-size: 0.75rem;
         padding: 3px 5px;
         border: 2px solid var(--x-mark);
         cursor: pointer;
@@ -77,13 +77,17 @@
     h3 {
         color: var(--accent-text-color);
         font-family: var(--primary-font);
-        font-size: 1.5rem;
+        font-size: 1.25rem;
     }
     
     p {
         color: var(--primary-text-color);
         font-family: var(--secondary-font);
         font-size: 1rem;
+    }
+
+    .entry-title {
+        font-size: 1.25rem;
     }
 
     span {
@@ -98,7 +102,7 @@
         font-family: var(--primary-font);
         color: var(--primary-text-color);
         font-weight: bold;
-        font-size: 20px;
+        font-size: 1.25rem;
         margin-left: auto;
         text-align: right;
         cursor: pointer;

@@ -109,7 +109,7 @@
     h3 {
         color: var(--accent-text-color);
         font-family: var(--primary-font);
-        font-size: 1.5rem;
+        font-size: 1.25rem;
         margin-bottom: 10px;
     }
     
@@ -140,7 +140,7 @@
         border-radius: 2px;
         font-family: var(--primary-font);
         font-weight: 500;
-        font-size: 12px;
+        font-size: 0.75rem;
         padding: 3px 5px;
         color: var(--secondary-bg);
         cursor: pointer;
@@ -226,7 +226,7 @@
 
     .check, .caution, .x-mark {
         font-family: var(--primary-font);
-        font-size: 20px;
+        font-size: 1.25rem;
         margin-left: 5px;
     }
 
@@ -256,7 +256,7 @@
         font-family: var(--primary-font);
         color: var(--primary-text-color);
         font-weight: bold;
-        font-size: 20px;
+        font-size: 1.25rem;
         margin-left: auto;
         text-align: right;
         cursor: pointer;

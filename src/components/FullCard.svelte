@@ -162,7 +162,7 @@
 
     .meal-title {
         font-family: var(--primary-font);
-        font-size: 18px;
+        font-size: 1rem;
         font-weight: bold;
         color: var(--accent-text-color);
         word-break: break-word;
@@ -170,7 +170,7 @@
 
     .meal-macro {
         font-family: var(--secondary-font);
-        font-size: 12px;
+        font-size: 0.75rem;
     }
 
     .show {
@@ -183,7 +183,7 @@
         font-family: var(--primary-font);
         color: var(--primary-text-color);
         font-weight: bold;
-        font-size: 20px;
+        font-size: 1.25rem;
         margin-left: auto;
         text-align: right;
         cursor: pointer;
@@ -201,7 +201,7 @@
 
     .check, .caution, .x-mark {
         font-family: var(--primary-font);
-        font-size: 20px;
+        font-size: 0.75rem;
         margin-left: 5px;
     }
 

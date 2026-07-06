@@ -18,7 +18,7 @@
         justify-content: center;
         color: var(--btn-foreground);
         font-family: var(--primary-font);
-        font-size: 12px;
+        font-size: 0.75rem;
         font-weight: bold;
         background-color: var(--accent-text-color);
         border: 2px solid var(--accent-text-color);
@@ -59,12 +59,15 @@
     }
 
     .small { 
-        padding: 8px 12px; font-size: 12px; 
+        padding: 8px 12px; 
+        font-size: 0.75rem; 
     }
     .med { 
-        padding: 12px 15px; font-size: 16px; 
+        padding: 12px 15px; 
+        font-size: 0.75rem; 
     }
     .large { 
-        padding: 15px 20px; font-size: 20px; 
+        padding: 15px 20px; 
+        font-size: 0.75rem; 
         }
 </style>
